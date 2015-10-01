@@ -1,6 +1,6 @@
 The pre-release of reentrant Qhull 2015.0.4 is available on github and www.qhull.org  
-    git clone git@github.com:qhull/qhull.git
-    http://www.qhull.org/news
+* git clone git@github.com:qhull/qhull.git
+* http://www.qhull.org/news
 
 It features a new reentrant library qhull_r which replaces the current qhull library.  The old libraries (w/ and w/o qh_QHpointer) remain available.
 
