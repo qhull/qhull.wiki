@@ -12,4 +12,4 @@ Comments, errors, suggestions are welcome.
 
 				--Brad
 
-P.S.: [August 2015] The old site, http://gitorious.org/qhull, is closed.
+P.S.: The old site, http://gitorious.org/qhull, is closed.
