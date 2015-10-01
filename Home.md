@@ -6,7 +6,7 @@ It features a new reentrant library qhull_r which replaces the current qhull lib
 
 qhull_r does not use global variables.  Instead, a qhT pointer is the first argument to each procedure.  This approach was pioneered by Pete Klosterman in 2010.
 
-The C++ interface is redone using qhull_r.  It should be easier to use.
+The C++ interface was redone using qhull_r.  It should be easier to use.
 
 Comments, errors, suggestions are welcome.
 
