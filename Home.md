@@ -1,7 +1,9 @@
-The pre-release of reentrant Qhull 2015.0.6 is available on github and www.qhull.org  
+The pre-release of reentrant Qhull 2015.0.7 is available on github and www.qhull.org  
 * git clone git@github.com:qhull/qhull.git
 * http://www.qhull.org/news
 
+Version 2015.0.7 cleans up Qhull's collection classes and iterators, with thanks to Filip Jares for reporting these problems.
+ 
 Version 2015.0.6 makes it easier to remove references to exit(), stderr, and stdout from libqhull, libqhull_r, and libqhullcpp.   By redefining usermem_r.c, all references are removed except for two
 instances of stderr (to initialize a null FILE* parameter).
 
