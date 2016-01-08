@@ -1,20 +1,22 @@
-The pre-release of reentrant Qhull 2015.0.7 is available on github and www.qhull.org  
+Qhull 2015.1 is available on github and www.qhull.org  
 * git clone git@github.com:qhull/qhull.git
-* http://www.qhull.org/news
+* http://www.qhull.org/download
+* [How to convert code to reentrant Qhull](http://www.qhull.org/html/qh-code.htm#convert)
 
+Qhull 2015.1 is the first release of Qhull's reentrant library, libqhull_r.   If you call Qhull from a
+program, you should use libqhull_r instead of libqhull or libqhullp.  The C++ interface was rewritten for libqhull_r.  If you adopt the C++ interface, please help improve it.
+
+libqhull_r does not use global variables.  Instead, a qhT pointer is the first argument to each procedure.  This approach was pioneered by Pete Klosterman in 2010.
+
+Qhull 2015.1 fixes error QH6228 "all neighbors ... are flipped or upper Delaunay".  This error occurred rarely with nine reports.  J. Metz provided input that triggered this error.
+
+Qhull 2015.1 includes rbox option 'Cn,r,m' to generate nearly coincident points.  This is a newly understood, bad case for Qhull.  It will be fixed in a later version of Qhull by merging facets before adding a new point.  A simple workaround for Delaunay triangulations and Voronoi diagrams is to add a bounding box to the input.  For more information, see "Nearly coincident points on an edge" in [Nearly coincident points on an edge](http://www.qhull.org/html/qh-impre.htm#limit).
+  
 Version 2015.0.7 cleans up Qhull's collection classes and iterators, with thanks to Filip Jares for reporting these problems.
  
 Version 2015.0.6 makes it easier to remove references to exit(), stderr, and stdout from libqhull, libqhull_r, and libqhullcpp.   By redefining usermem_r.c, all references are removed except for two
 instances of stderr (to initialize a null FILE* parameter).
 
-Qhull 2015 features a new reentrant library, qhull_r, which replaces the current qhull library.  The old libraries (w/ and w/o qh_QHpointer) remain available.
-
-qhull_r does not use global variables.  Instead, a qhT pointer is the first argument to each procedure.  This approach was pioneered by Pete Klosterman in 2010.
-
-The C++ interface was redone using qhull_r.  It should be easier to use.
-
 Comments, errors, suggestions are welcome.
 
 				--Brad
-
-P.S.: The old site, http://gitorious.org/qhull, is closed.
