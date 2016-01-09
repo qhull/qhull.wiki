@@ -4,7 +4,7 @@ Qhull 2015.1 is available on github and www.qhull.org
 * [How to convert code to reentrant Qhull](http://www.qhull.org/html/qh-code.htm#convert)
 
 Qhull 2015.1 is the first release of Qhull's reentrant library, libqhull_r.   If you call Qhull from a
-program, you should use libqhull_r instead of libqhull or libqhullp.  The C++ interface was rewritten for libqhull_r.  If you adopt the C++ interface, please help improve it.
+program, you should use libqhull_r instead of libqhull or libqhullp.  The C++ interface uses libqhull_r. 
 
 libqhull_r does not use global variables.  Instead, a qhT pointer is the first argument to each procedure.  This approach was pioneered by Pete Klosterman in 2010.
 
