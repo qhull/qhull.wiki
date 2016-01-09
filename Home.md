@@ -17,6 +17,8 @@ Version 2015.0.7 cleans up Qhull's collection classes and iterators, with thanks
 Version 2015.0.6 makes it easier to remove references to exit(), stderr, and stdout from libqhull, libqhull_r, and libqhullcpp.   By redefining usermem_r.c, all references are removed except for two
 instances of stderr (to initialize a null FILE* parameter).
 
+Version 2015.0.1 increased the maximum vertex ID and ridge ID from 16M to 4G [H. Strandenes, C. Cantwell]
+
 Comments, errors, suggestions are welcome.
 
 				--Brad
