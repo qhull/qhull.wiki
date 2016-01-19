@@ -1,7 +1,9 @@
-Qhull 2015.1 is available on github and www.qhull.org  
+Qhull 2015.2 is available on github and www.qhull.org  
 * git clone git@github.com:qhull/qhull.git
 * http://www.qhull.org/download
 * [How to convert code to reentrant Qhull](http://www.qhull.org/html/qh-code.htm#convert)
+
+Qhull 2015.2 fixes memory leaks reported by Marcos Sandim, the Cmake build reported by Niclas Rosenvik, and the DevStudio 2012 build.  It fixes the return type of QhullLinkedList::last() and back().  
 
 Qhull 2015.1 is the first release of Qhull's reentrant library, libqhull_r.   If you call Qhull from a
 program, you should use libqhull_r instead of libqhull or libqhullp.  The C++ interface uses libqhull_r. 
@@ -10,7 +12,7 @@ libqhull_r does not use global variables.  Instead, a qhT pointer is the first a
 
 Qhull 2015.1 fixes error QH6228 "all neighbors ... are flipped or upper Delaunay".  This error occurred rarely with nine reports.  J. Metz provided input that triggered this error.
 
-Qhull 2015.1 includes rbox option 'Cn,r,m' to generate nearly coincident points.  This is a newly understood, bad case for Qhull.  It will be fixed in a later version of Qhull by merging facets before adding a new point.  A simple workaround for Delaunay triangulations and Voronoi diagrams is to add a bounding box to the input.  For more information, see "Nearly coincident points on an edge" in [Nearly coincident points on an edge](http://www.qhull.org/html/qh-impre.htm#limit).
+Qhull 2015.1 includes rbox option 'Cn,r,m' to generate nearly coincident points.  This is a newly understood, bad case for Qhull.  It will be fixed in a later version of Qhull by merging facets before adding a new point.  A bounding box for Delaunay triangulations and Voronoi diagrams may alleviate the problem.  For more information, see "Nearly coincident points on an edge" in [Nearly coincident points on an edge](http://www.qhull.org/html/qh-impre.htm#limit).
   
 Version 2015.0.7 cleans up Qhull's collection classes and iterators, with thanks to Filip Jares for reporting these problems.
  
