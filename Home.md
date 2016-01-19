@@ -3,7 +3,7 @@ Qhull 2015.2 is available on github and www.qhull.org
 * http://www.qhull.org/download
 * [How to convert code to reentrant Qhull](http://www.qhull.org/html/qh-code.htm#convert)
 
-Qhull 2015.2 fixes memory leaks reported by Marcos Sandim, the Cmake build reported by Niclas Rosenvik, and the DevStudio 2012 build.  It fixes the return type of QhullLinkedList::last() and back().  
+Qhull 2015.2 fixes memory leaks reported by Marcos Sandim, the Cmake build reported by Niclas Rosenvik, and the DevStudio 2012 build.  It fixes the return type of QhullLinkedList::last() and back(), and includes <iterator> as requested by Ben Boeckel.  
 
 Qhull 2015.1 is the first release of Qhull's reentrant library, libqhull_r.   If you call Qhull from a
 program, you should use libqhull_r instead of libqhull or libqhullp.  The C++ interface uses libqhull_r. 
