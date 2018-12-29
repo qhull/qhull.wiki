@@ -1,5 +1,31 @@
+## Development build
+
+Qhull 2018.0.1 is available on github for libqhull_r (relocatable qhull)
+* git clone git@github.com:qhull/qhull.git
+* git checkout v7.3.0
+* [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
+* "Nearly coincident points" in [Limitations of merged facets](http://www.qhull.org/html/qh-impre.htm#limit)
+
+Qhull 2018.0.1 is a development build for pinched vertices.
+*Pinched vertices* are nearly coincident vertices (ca. 1.0E-13 apart on the unit cube).  They are far enough
+apart for geometric computation, but not far enough apart to prevent topological errors.  An example
+of a topological error is four facets that share the same ridge; a ridge should only have two neighboring facets. 
+Qhull 2015.2 merges facets to repair these errors, but it may fail, especially for multiple pinched vertices.
+
+Qhull 2018.0.1 repairs topological errors by merging vertices as well as merging
+facets.  Qhull reports an error if the vertices are too far apart to be merged, or 
+if a twisted facet leads to a wide merge.  A future version of Qhull may 
+avoid these topological errors by selecting other merges.
+
+Please give Qhull 2018.0.1 a try.  It updates libqhull_r and qhull.  
+
+Qhull 2019.1 will be released in a month or so.
+
+## Qhull releases
+
 Qhull 2015.2 is available on github and www.qhull.org  
 * git clone git@github.com:qhull/qhull.git
+* git checkout 2015.2
 * http://www.qhull.org/download
 * [How to convert code to reentrant Qhull](http://www.qhull.org/html/qh-code.htm#convert)
 
@@ -23,4 +49,4 @@ Version 2015.0.1 increased the maximum vertex ID and ridge ID from 16M to 4G [H.
 
 Comments, errors, suggestions are welcome.
 
-				--Brad
+                                --Brad
