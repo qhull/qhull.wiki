@@ -17,7 +17,7 @@ facets.  Qhull reports an error if the vertices are too far apart to be merged, 
 if a twisted facet leads to a wide merge.  A future version of Qhull may 
 avoid these topological errors by selecting other merges.
 
-Please give Qhull 2018.0.1 a try.  It updates libqhull_r and qhull.  
+Please give Qhull 2018.0.1 a try.  It updates libqhull_r, libqhullcpp, and qhull.  
 
 Qhull 2019.1 will be released in a month or so.
 
