@@ -1,4 +1,4 @@
-# Use Qhull v7.2.1 instead of v7.3.0
+# Use Qhull 2015.2 instead of v7.3.0
 
 [feb'2019] -- Developer release 2018.0.1 (7.3.0) was premature.  It should 
 have been placed on a branch instead of 'master'.  Besides the gcc warnings 
@@ -6,7 +6,7 @@ reported as issue #36, the code does not perform as well as the old code.
 In addition, when built under Gitbash on Windows, './qhull' and 
 './qconvex' do not print the help message.  They wait for stdin instead.
 
-Please use tag v7.2.1 instead of #head or v7.3.0.  v7.2.1 is the commit prior to 2018.0.1
+Please use tag v7.2.1 instead of #head or v7.3.0.  v7.2.1 is Qhull 2015.2 plus commits by users.
 * git clone git@github.com:qhull/qhull.git
 * git checkout v7.2.1
 
