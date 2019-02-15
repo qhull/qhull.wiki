@@ -1,4 +1,20 @@
-## Development build
+# Retracted developer build
+
+[feb'2019] -- Developer release 2018.0.1 (7.3.0) was premature.  It should 
+have been placed on a branch instead of 'master'.  Besides the gcc warnings 
+reported as issue #36, the code does not perform as well as the old code.   
+In addition, when built under Gitbash on Windows, './qhull' and 
+'./qconvex' do not print the help message.  They wait for stdin instead.
+
+Please use tag v7.2.1 instead of 'head'.  It is the commit prior to 2018.0.1
+* git clone git@github.com:qhull/qhull.git
+* git checkout v7.2.1
+
+If someone knows how to move 2018.0.1 to a branch, please let me know.
+
+Qhull 2019.1 is delayed for at least a month.
+
+## Developer build
 
 Qhull 2018.0.1 is available on github for libqhull_r (relocatable qhull)
 * git clone git@github.com:qhull/qhull.git
@@ -6,7 +22,7 @@ Qhull 2018.0.1 is available on github for libqhull_r (relocatable qhull)
 * [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
 * "Nearly coincident points" in [Limitations of merged facets](http://www.qhull.org/html/qh-impre.htm#limit)
 
-Qhull 2018.0.1 is a development build for pinched vertices.
+Qhull 2018.0.1 is a developer build for pinched vertices.
 *Pinched vertices* are nearly coincident vertices (ca. 1.0E-13 apart on the unit cube).  They are far enough
 apart for geometric computation, but not far enough apart to prevent topological errors.  An example
 of a topological error is four facets that share the same ridge; a ridge should only have two neighboring facets. 
@@ -18,8 +34,6 @@ if a twisted facet leads to a wide merge.  A future version of Qhull may
 avoid these topological errors by selecting other merges.
 
 Please give Qhull 2018.0.1 a try.  It updates libqhull_r, libqhullcpp, and qhull.  
-
-Qhull 2019.1 will be released in a month or so.
 
 ## Qhull releases
 
