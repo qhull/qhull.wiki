@@ -1,37 +1,63 @@
-# Use Qhull 2015.2 instead of v7.3.0
+## Release candidate
 
-[feb'2019] -- Developer release 2018.0.1 (7.3.0) was premature.  It should 
-have been placed on a branch instead of 'master'.  Besides the gcc warnings 
-reported as issue #36, the code does not perform as well as the old code.   In addition, when built under Gitbash on Windows, './qhull' and './qconvex' do not print the help message.  They wait for stdin instead.
-
-Please use tag v7.2.1 instead of #head or v7.3.0.  It is Qhull 2015.2 plus commits by users.
+Release candidate Qhull 2019.0.1 is available on github
 * git clone git@github.com:qhull/qhull.git
-* git checkout v7.2.1
-
-If someone knows how to move 2018.0.1 to a branch, please let me know.
-
-Qhull 2019.1 is delayed for at least a month.
-
-## Developer build
-
-Qhull 2018.0.1 is available on github for libqhull_r (relocatable qhull)
-* git clone git@github.com:qhull/qhull.git
-* git checkout v7.3.0
+* git checkout v7.3.1
+* [qhull-2019.0.1.zip](http://www.qhull.org/download/qhull-2019.0.1.zip)
+     ([md5sum](http://www.qhull.org/download/qhull-2019.0.1.md5sum), 
+      [contents](http://www.qhull.org/download/qhull-2019.0.1.zip.md5sum))
+* [qhull-2019-src-7.3.1.tgz](http://www.qhull.org/download/qhull-2019-src-7.3.1.tgz)
+     ([md5sum](http://www.qhull.org/download/qhull-2019-src-7.3.1.md5sum), 
+      [contents](http://www.qhull.org/download/qhull-2019-src-7.3.1.tgz.md5sum))
 * [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
-* "Nearly coincident points" in [Limitations of merged facets](http://www.qhull.org/html/qh-impre.htm#limit)
+* [How to convert code to reentrant Qhull](http://www.qhull.org/html/qh-code.htm#convert)
 
-Qhull 2018.0.1 is a developer build for pinched vertices.
-*Pinched vertices* are nearly coincident vertices (ca. 1.0E-13 apart on the unit cube).  They are far enough
-apart for geometric computation, but not far enough apart to prevent topological errors.  An example
+Qhull 2019.0.1 contains improvements to logging, error reporting, and merging.
+* Unknown options report an error instead of a warning.  Override with option 'Qw'
+* Short or long inputs report an error instead of a warning.  Override with option 'Qa'
+* Option 'TAn' stops Qhull after adding n points
+* Option 'Tf' flushes each qh_fprintf for debugging segfaults
+* Options '--help', '-?', and '--' display a short help message.  
+* Fixed over 50 bugs (including memory corruption bugs in qh_readpoints and qh_option)
+* Add C++ methods hasNext() and hasPrevious() to QhullFacet and QhullVertex
+* Encourage the use of joggled input ('QJ').  
+Joggled input is less precise than facet merging, but it cannot incur merge errors for highly degenerate input
+* In documentation, use 'dupridge' instead of 'duplicate ridge' for ridges with more than two neighbors.  
+Reserve 'duplicate ridge' for two ridges with the same vertices.
+* [eg/q_benchmark](https://github.com/qhull/qhull/blob/master/eg/q_benchmark) and [eg/qtest.sh](https://github.com/qhull/qhull/blob/master/eg/qtest.sh) make multiple runs for testing,
+benchmarking, and debugging Qhull.   It helps analyze intermittent errors such as seen with pinched vertices.
+See [eg/q_benchmark-ok.txt](https://github.com/qhull/qhull/blob/master/eg/q_benchmark-ok.txt).
+* See [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt) for additional changes.
+
+Please convert to reentrant Qhull (libqhull_r) if you use libqhull_p or qh_QHpointer.
+A new shell script, eg/make-qhull_qh.sh, recreates libqhull code from libqhull_r code.
+A directory-diff is a test that the conversion was correct.
+
+An experimental option, '[Q14](https://github.com/qhull/qhull/blob/master/html/qh-optq.htm)', merges
+pinched vertices.  *Pinched vertices* are 
+nearly adjacent vertices (ca. 1.0E-13 apart on the unit cube).  They are far enough
+apart to avoid geometric errors, but not far enough apart to avoid topological errors.  An example
 of a topological error is four facets that share the same ridge; a ridge should only have two neighboring facets. 
 Qhull 2015.2 merges facets to repair these errors, but it may fail, especially for multiple pinched vertices.
 
-Qhull 2018.0.1 repairs topological errors by merging vertices as well as merging
-facets.  Qhull reports an error if the vertices are too far apart to be merged, or 
-if a twisted facet leads to a wide merge.  A future version of Qhull may 
-avoid these topological errors by selecting other merges.
+The N_PINCHED section of [q_benchmark](https://github.com/qhull/qhull/blob/master/eg/q_benchmark) 
+tests pinched vertices with option '[Q14](https://github.com/qhull/qhull/blob/master/html/qh-optq.htm)'.
+Qhull continues to report errors for difficult cases.  Some of these inputs always fail with Qhull 2015.2.  
+However, other inputs almost always succeed with Qhull 2015.2.  It addition, normal inputs for 
+Qhull 2019.0.1 with 'Q14' are somewhat slower than for Qhull 2015.2.  
 
-Please give Qhull 2018.0.1 a try.  It updates libqhull_r, libqhullcpp, and qhull.  
+The q_benchmark tests of N_PINCHED indicate topological bugs in Qhull merging.  These bugs are 
+unlikely to occur in practise.  Most of the troublesome inputs consist of many points 
+approximately 1.0e-13 (scaled to the unit cube) from either nearby points or hyperplanes.  Such inputs lead 
+to many merges that eventually fail.  Points substantially closer or further apart are OK.
+
+A merge introduces topological constraints on subsequent merges.  These constraints 
+are not understood.  Qhull needs a theory of facet and vertex merging that preserves topological 
+consistency.  This is a goal for a future version of Qhull.   For a further discussion of known 
+issues see [Limitations of merged facets](https://github.com/qhull/qhull/blob/master/html/qh-impre.htm).
+
+Qhull compiles as 32-bit or 64-bit code.  As 64-bit code, Qhull's data structures nearly double
+in size and reduce the effectiveness of cache memory.  This will slow down Qhull for large data sets.
 
 ## Qhull releases
 
