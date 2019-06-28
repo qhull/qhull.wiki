@@ -4,27 +4,27 @@ Qhull 2019.1 2019/06/21 (7.3.2) is available on github and www.qhull.org
 * http://www.qhull.org/download
 * **Not yet** -- git clone git@github.com:qhull/qhull.git
 * git checkout 2019.1
-* [Known problems](http://www.qhull.org/news/qhull-news.html#problems)
-* [Fixed bugs](http://www.qhull.org/news/qhull-news.html#bugs)
-* [Changes.txt](http://www.qhull.org/src/Changes.txt)
+* [Known problems](http://www.qhull.org/news/qhull-news.html#problems) --
+[Fixed bugs](http://www.qhull.org/news/qhull-news.html#bugs) -- [Changes.txt](http://www.qhull.org/src/Changes.txt)
 * Previous [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
 
 * [How to debug Qhull](http://www.qhull.org/html/qh-code.htm#debug)
+* [Qhull on 64-bit computers](http://www.qhull.org/html/qh-code.htm#64bit)
 * [How to convert code to reentrant Qhull](http://www.qhull.org/html/qh-code.htm#convert)
 
 Qhull 2019.1 contains bug fixes and improvements to logging, error reporting, and merging.
 * Fixed fifty bugs, including initialization bugs and memory corruption bugs in qh_readpoints and qh_option.
 
-* New option 'TAn' stops Qhull after adding n points.
-* New option 'Tf' flushes qh_fprintf for debugging segfaults.
+* New option '[TAn](http://www.qhull.org/html/qh-optt.htm#TAn)' stops Qhull after adding n points.
+* New option '[Tf](http://www.qhull.org/html/qh-optt.htm#Tf)' flushes qh_fprintf for debugging segfaults.
 * New options '--help', '-?', or '--' display a short help message.  Under Git for Windows or MSYS2, 'qhull'
 waits for stdin.
-* Option 'TP-1' turns on tracing after qh_buildhull and qh_postmerge.  It
+* Option '[TP-1](http://www.qhull.org/html/qh-optt.htm#TPn)' turns on tracing after qh_buildhull and qh_postmerge.  It
 traces qh_check_maxout, qh_prepare_output, qh_triangulate, and qh_voronoi_center
-* Options 'TI' and 'TO' do not require a space before the filename.
+* Options '[TI](http://www.qhull.org/html/qh-optt.htm#TI)' and '[TO](http://www.qhull.org/html/qh-optt.htm#TO)' do not require a space before the filename.
 traces qh_check_maxout, qh_prepare_output, qh_triangulate, and qh_voronoi_center
-* An unknown Qhull option is an error.  It was a warning.  Override with option 'Qw'.
-* Short or long input to Qhull is an error.  It was a warning.  Override with option 'Qa'.
+* An unknown Qhull option is an error.  It was a warning.  Override with option '[Qw](http://www.qhull.org/html/qh-optq.htm#Qw)'.
+* Short or long input to Qhull is an error.  It was a warning.  Override with option '[Qa](http://www.qhull.org/html/qh-optq.htm#Qa)'.
 
 * Documentation encourages the use of [joggled input](http://www.qhull.org/html/qh-impre.htm#joggle).
 Joggled input is less precise than facet merging, but it cannot incur merge errors for highly degenerate input.
@@ -40,7 +40,7 @@ Please convert to reentrant Qhull (libqhull_r) if you use libqhull_p or qh_QHpoi
 A new shell script, eg/make-qhull_qh.sh, recreates libqhull code from libqhull_r code.
 A directory-diff is a test that the conversion was correct.
 
-An experimental option, '[Q14](https://github.com/qhull/qhull/blob/master/html/qh-optq.htm)', merges
+An experimental option, '[Q14](http://www.qhull.org/html/qh-optq.htm#Q14)', merges
 pinched vertices.  *Pinched vertices* are 
 nearly adjacent vertices (ca. 1.0E-13 apart on the unit cube).  They are far enough
 apart to avoid geometric errors, but not far enough apart to avoid topological errors.  An example
@@ -48,7 +48,7 @@ of a topological error is four facets that share the same ridge; a ridge should 
 Qhull 2015.2 merges facets to repair these errors, but it may fail, especially for multiple pinched vertices.
 
 The N_PINCHED section of [q_benchmark](https://github.com/qhull/qhull/blob/master/eg/q_benchmark) 
-tests pinched vertices with option '[Q14](https://github.com/qhull/qhull/blob/master/html/qh-optq.htm)'.
+tests pinched vertices with option '[Q14](http://www.qhull.org/html/qh-optq.htm#Q14)'.
 Qhull continues to report errors for difficult cases.  Some of these inputs always fail with Qhull 2015.2.  
 However, other inputs almost always succeed with Qhull 2015.2.  It addition, normal inputs for 
 Qhull 2019.1 with 'Q14' are somewhat slower than for Qhull 2015.2.  
@@ -61,12 +61,12 @@ to many merges that eventually fail.  Points substantially closer or further apa
 A merge introduces topological constraints on subsequent merges.  These constraints 
 are not understood.  Qhull needs a theory of facet and vertex merging that preserves topological 
 consistency.  This is a goal for a future version of Qhull.   For a further discussion of known 
-issues see [Limitations of merged facets](https://github.com/qhull/qhull/blob/master/html/qh-impre.htm).
+issues see [Limitations of merged facets](http://http://www.qhull.org/html/qh-impre.htm).
 
 Qhull compiles as 32-bit or 64-bit code.  As 64-bit code, Qhull's data structures nearly double
 in size and reduce the effectiveness of cache memory.  This will slow down Qhull for large data sets.
 
-## Qhull releases
+## Previous Qhull releases
 
 Qhull 2015.2 fixes memory leaks reported by Marcos Sandim, the Cmake build reported by Niclas Rosenvik, and the DevStudio 2012 build.  It fixes the return type of QhullLinkedList::last() and back(), and includes <iterator> as requested by Ben Boeckel.  
 
