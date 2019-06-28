@@ -1,33 +1,40 @@
-## Release candidate
+## Qhull 2019.1 (7.3.2)
 
-Release candidate Qhull 2019.0.1 is available on github
-* git clone git@github.com:qhull/qhull.git
-* git checkout v7.3.1
-* [qhull-2019.0.1.zip](http://www.qhull.org/download/qhull-2019.0.1.zip)
-     ([md5sum](http://www.qhull.org/download/qhull-2019.0.1.md5sum), 
-      [contents](http://www.qhull.org/download/qhull-2019.0.1.zip.md5sum))
-* [qhull-2019-src-7.3.1.tgz](http://www.qhull.org/download/qhull-2019-src-7.3.1.tgz)
-     ([md5sum](http://www.qhull.org/download/qhull-2019-src-7.3.1.md5sum), 
-      [contents](http://www.qhull.org/download/qhull-2019-src-7.3.1.tgz.md5sum))
-* [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
+Qhull 2019.1 2019/06/21 (7.3.2) is available on github and www.qhull.org  
+* http://www.qhull.org/download
+* **Not yet** -- git clone git@github.com:qhull/qhull.git
+* git checkout 2019.1
+* [Known problems](http://www.qhull.org/news/qhull-news.html#problems)
+* [Fixed bugs](http://www.qhull.org/news/qhull-news.html#bugs)
+* [Changes.txt](http://www.qhull.org/src/Changes.txt)
+* Previous [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
+
+* [How to debug Qhull](http://www.qhull.org/html/qh-code.htm#debug)
 * [How to convert code to reentrant Qhull](http://www.qhull.org/html/qh-code.htm#convert)
 
-Qhull 2019.0.1 contains improvements to logging, error reporting, and merging.
-* Unknown options report an error instead of a warning.  Override with option 'Qw'
-* Short or long inputs report an error instead of a warning.  Override with option 'Qa'
-* Option 'TAn' stops Qhull after adding n points
-* Option 'Tf' flushes each qh_fprintf for debugging segfaults
-* Options '--help', '-?', and '--' display a short help message.  
-* Fixed over 50 bugs (including memory corruption bugs in qh_readpoints and qh_option)
-* Add C++ methods hasNext() and hasPrevious() to QhullFacet and QhullVertex
-* Encourage the use of joggled input ('QJ').  
-Joggled input is less precise than facet merging, but it cannot incur merge errors for highly degenerate input
-* In documentation, use 'dupridge' instead of 'duplicate ridge' for ridges with more than two neighbors.  
-Reserve 'duplicate ridge' for two ridges with the same vertices.
-* [eg/q_benchmark](https://github.com/qhull/qhull/blob/master/eg/q_benchmark) and [eg/qtest.sh](https://github.com/qhull/qhull/blob/master/eg/qtest.sh) make multiple runs for testing,
-benchmarking, and debugging Qhull.   It helps analyze intermittent errors such as seen with pinched vertices.
-See [eg/q_benchmark-ok.txt](https://github.com/qhull/qhull/blob/master/eg/q_benchmark-ok.txt).
-* See [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt) for additional changes.
+Qhull 2019.1 contains bug fixes and improvements to logging, error reporting, and merging.
+* Fixed fifty bugs, including initialization bugs and memory corruption bugs in qh_readpoints and qh_option.
+
+* New option 'TAn' stops Qhull after adding n points.
+* New option 'Tf' flushes qh_fprintf for debugging segfaults.
+* New options '--help', '-?', or '--' display a short help message.  Under Git for Windows or MSYS2, 'qhull'
+waits for stdin.
+* Option 'TP-1' turns on tracing after qh_buildhull and qh_postmerge.  It
+traces qh_check_maxout, qh_prepare_output, qh_triangulate, and qh_voronoi_center
+* Options 'TI' and 'TO' do not require a space before the filename.
+traces qh_check_maxout, qh_prepare_output, qh_triangulate, and qh_voronoi_center
+* An unknown Qhull option is an error.  It was a warning.  Override with option 'Qw'.
+* Short or long input to Qhull is an error.  It was a warning.  Override with option 'Qa'.
+
+* Documentation encourages the use of [joggled input](http://www.qhull.org/html/qh-impre.htm#joggle).
+Joggled input is less precise than facet merging, but it cannot incur merge errors for highly degenerate input.
+* Documentation refers to 'dupridge' instead of 'duplicate ridge'.   A <i>dupridge</i> is an erroneous ridge between
+four or more facets.
+
+* Fixed documentation for [qh_findbestfacet](http://www.qhull.org/html/qh-code.htm#findfacet).  Delaunay triangulations may return an adjacent triangle [F. Drielsma].
+* The C++ interface includes new methods, hasNext() and hasPrevious(), for QhullFacet and QhullVertex.
+* Test scripts [qtest.sh](http://www.qhull.org/html/qh-code.htm#qtest) and 
+[q_benchmark](http://www.qhull.org/html/qh-code.htm#benchmark) help with logging and optimizing Qhull, particularly for intermittent errors and bad cases for Qhull.
 
 Please convert to reentrant Qhull (libqhull_r) if you use libqhull_p or qh_QHpointer.
 A new shell script, eg/make-qhull_qh.sh, recreates libqhull code from libqhull_r code.
@@ -44,7 +51,7 @@ The N_PINCHED section of [q_benchmark](https://github.com/qhull/qhull/blob/maste
 tests pinched vertices with option '[Q14](https://github.com/qhull/qhull/blob/master/html/qh-optq.htm)'.
 Qhull continues to report errors for difficult cases.  Some of these inputs always fail with Qhull 2015.2.  
 However, other inputs almost always succeed with Qhull 2015.2.  It addition, normal inputs for 
-Qhull 2019.0.1 with 'Q14' are somewhat slower than for Qhull 2015.2.  
+Qhull 2019.1 with 'Q14' are somewhat slower than for Qhull 2015.2.  
 
 The q_benchmark tests of N_PINCHED indicate topological bugs in Qhull merging.  These bugs are 
 unlikely to occur in practise.  Most of the troublesome inputs consist of many points 
@@ -60,12 +67,6 @@ Qhull compiles as 32-bit or 64-bit code.  As 64-bit code, Qhull's data structure
 in size and reduce the effectiveness of cache memory.  This will slow down Qhull for large data sets.
 
 ## Qhull releases
-
-Qhull 2015.2 is available on github and www.qhull.org  
-* git clone git@github.com:qhull/qhull.git
-* git checkout 2015.2
-* http://www.qhull.org/download
-* [How to convert code to reentrant Qhull](http://www.qhull.org/html/qh-code.htm#convert)
 
 Qhull 2015.2 fixes memory leaks reported by Marcos Sandim, the Cmake build reported by Niclas Rosenvik, and the DevStudio 2012 build.  It fixes the return type of QhullLinkedList::last() and back(), and includes <iterator> as requested by Ben Boeckel.  
 
