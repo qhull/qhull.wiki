@@ -2,11 +2,11 @@
 
 Qhull 2019.1 2019/06/21 (7.3.2) is available on github and www.qhull.org  
 * http://www.qhull.org/download
-* **Not yet** -- git clone git@github.com:qhull/qhull.git
-* git checkout 2019.1
+* git clone git@github.com:qhull/qhull.git
+* git checkout 2019.1 # or git checkout v7.3.2
 * [Known problems](http://www.qhull.org/news/qhull-news.html#problems) --
-[Fixed bugs](http://www.qhull.org/news/qhull-news.html#bugs) -- [Changes.txt](http://www.qhull.org/src/Changes.txt)
-* Previous [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
+[Fixed bugs](http://www.qhull.org/news/qhull-news.html#bugs) -- 
+[Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
 
 * [How to debug Qhull](http://www.qhull.org/html/qh-code.htm#debug)
 * [Qhull on 64-bit computers](http://www.qhull.org/html/qh-code.htm#64bit)
@@ -30,8 +30,9 @@ traces qh_check_maxout, qh_prepare_output, qh_triangulate, and qh_voronoi_center
 Joggled input is less precise than facet merging, but it cannot incur merge errors for highly degenerate input.
 * Documentation refers to 'dupridge' instead of 'duplicate ridge'.   A <i>dupridge</i> is an erroneous ridge between
 four or more facets.
-
 * Fixed documentation for [qh_findbestfacet](http://www.qhull.org/html/qh-code.htm#findfacet).  Delaunay triangulations may return an adjacent triangle [F. Drielsma].
+
+* CMake: export QhullTargets for config.cmake.in and find_package [tamasmeszaros]
 * The C++ interface includes new methods, hasNext() and hasPrevious(), for QhullFacet and QhullVertex.
 * Test scripts [qtest.sh](http://www.qhull.org/html/qh-code.htm#qtest) and 
 [q_benchmark](http://www.qhull.org/html/qh-code.htm#benchmark) help with logging and optimizing Qhull, particularly for intermittent errors and bad cases for Qhull.
