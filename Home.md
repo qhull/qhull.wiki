@@ -3,7 +3,7 @@
 Qhull 2019.1 2019/06/21 (7.3.2) is available on github and www.qhull.org  
 * http://www.qhull.org/download
 * git clone git@github.com:qhull/qhull.git
-* git checkout 2019.1 # or git checkout v7.3.2
+* git checkout 2019.1 # git checkout v7.3.2
 * [Known problems](http://www.qhull.org/news/qhull-news.html#problems) --
 [Fixed bugs](http://www.qhull.org/news/qhull-news.html#bugs) -- 
 [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
@@ -14,6 +14,10 @@ Qhull 2019.1 2019/06/21 (7.3.2) is available on github and www.qhull.org
 
 Qhull 2019.1 contains bug fixes and improvements to logging, error reporting, and merging.
 * Fixed fifty bugs, including initialization bugs and memory corruption bugs in qh_readpoints and qh_option.
+* For programmers using [qh_findbestfacet](http://www.qhull.org/html/qh-code.htm#findfacet) to locate a Delaunay triangulation,
+qh_findbestfacet may return an adjacent triangle [F. Drielsma].
+* Qhull compiles as 32-bit or 64-bit code.  As 64-bit code, Qhull's 4-D data structures increase by 50%
+and reduce the effectiveness of cache memory.  This will slow down Qhull for large data sets.
 
 * New option '[TAn](http://www.qhull.org/html/qh-optt.htm#TAn)' stops Qhull after adding n points.
 * New option '[Tf](http://www.qhull.org/html/qh-optt.htm#Tf)' flushes qh_fprintf for debugging segfaults.
@@ -30,10 +34,9 @@ traces qh_check_maxout, qh_prepare_output, qh_triangulate, and qh_voronoi_center
 Joggled input is less precise than facet merging, but it cannot incur merge errors for highly degenerate input.
 * Documentation refers to 'dupridge' instead of 'duplicate ridge'.   A <i>dupridge</i> is an erroneous ridge between
 four or more facets.
-* Fixed documentation for [qh_findbestfacet](http://www.qhull.org/html/qh-code.htm#findfacet).  Delaunay triangulations may return an adjacent triangle [F. Drielsma].
 
-* CMake: export QhullTargets for config.cmake.in and find_package [tamasmeszaros]
-* The C++ interface includes new methods, hasNext() and hasPrevious(), for QhullFacet and QhullVertex.
+* CMake exports QhullTargets for config.cmake.in and find_package [tamasmeszaros]
+* The C++ interface, QhullFacet and QhullVertex, includes new methods hasNext() and hasPrevious().
 * Test scripts [qtest.sh](http://www.qhull.org/html/qh-code.htm#qtest) and 
 [q_benchmark](http://www.qhull.org/html/qh-code.htm#benchmark) help with logging and optimizing Qhull, particularly for intermittent errors and bad cases for Qhull.
 
@@ -52,20 +55,21 @@ The N_PINCHED section of [q_benchmark](https://github.com/qhull/qhull/blob/maste
 tests pinched vertices with option '[Q14](http://www.qhull.org/html/qh-optq.htm#Q14)'.
 Qhull continues to report errors for difficult cases.  Some of these inputs always fail with Qhull 2015.2.  
 However, other inputs almost always succeed with Qhull 2015.2.  It addition, normal inputs for 
-Qhull 2019.1 with 'Q14' are somewhat slower than for Qhull 2015.2.  
+Qhull 2019.1 with 'Q14' are somewhat slower than for Qhull 2015.2. 
 
-The q_benchmark tests of N_PINCHED indicate topological bugs in Qhull merging.  These bugs are 
+The q_benchmark tests of N_PINCHED reveal the interaction between geometric precision errors and topological
+errors. In Euclidean space with precise arithmetic, the mathematics of convex hulls prevent topological errors.
+With imprecision, topological errors become possible. Qhull handles precision and topological errors with facet
+and vertex merging. With repeated merges, precision errors and topological errors eventually become too severe
+and prevent further processing.  For a further discussion of known 
+issues see [Limitations of merged facets](http://http://www.qhull.org/html/qh-impre.htm).
+
+These problems are 
 unlikely to occur in practise.  Most of the troublesome inputs consist of many points 
 approximately 1.0e-13 (scaled to the unit cube) from either nearby points or hyperplanes.  Such inputs lead 
 to many merges that eventually fail.  Points substantially closer or further apart are OK.
-
-A merge introduces topological constraints on subsequent merges.  These constraints 
-are not understood.  Qhull needs a theory of facet and vertex merging that preserves topological 
-consistency.  This is a goal for a future version of Qhull.   For a further discussion of known 
-issues see [Limitations of merged facets](http://http://www.qhull.org/html/qh-impre.htm).
-
-Qhull compiles as 32-bit or 64-bit code.  As 64-bit code, Qhull's data structures nearly double
-in size and reduce the effectiveness of cache memory.  This will slow down Qhull for large data sets.
+A future version of Qhull will include per-vertex joggle.  Per-vertex joggle can prevent precision errors, just
+like Qhull's joggle option '<a href="../html/qh-optq.htm#QJ">QJ</a>'.  
 
 ## Previous Qhull releases
 
