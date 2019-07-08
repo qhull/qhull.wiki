@@ -14,10 +14,10 @@ Qhull 2019.1 2019/06/21 (7.3.2) is available on github and www.qhull.org
 
 Qhull 2019.1 contains bug fixes and improvements to logging, error reporting, and merging.
 * Fixed fifty bugs, including initialization bugs and memory corruption bugs in qh_readpoints and qh_option.
-* For programmers using [qh_findbestfacet](http://www.qhull.org/html/qh-code.htm#findfacet) to locate a Delaunay triangulation,
-qh_findbestfacet may return an adjacent triangle [F. Drielsma].
 * Qhull compiles as 32-bit or 64-bit code.  As 64-bit code, Qhull's 4-D data structures increase by 50%
 and reduce the effectiveness of cache memory.  This will slow down Qhull for large data sets.
+* For programmers using [qh_findbestfacet](http://www.qhull.org/html/qh-code.htm#findfacet) to locate a Delaunay triangle:
+  >qh_findbestfacet may return an adjacent triangle [F. Drielsma]
 
 * New option '[TAn](http://www.qhull.org/html/qh-optt.htm#TAn)' stops Qhull after adding n points.
 * New option '[Tf](http://www.qhull.org/html/qh-optt.htm#Tf)' flushes qh_fprintf for debugging segfaults.
@@ -40,7 +40,7 @@ four or more facets.
 * Test scripts [qtest.sh](http://www.qhull.org/html/qh-code.htm#qtest) and 
 [q_benchmark](http://www.qhull.org/html/qh-code.htm#benchmark) help with logging and optimizing Qhull, particularly for intermittent errors and bad cases for Qhull.
 
-Please convert to reentrant Qhull (libqhull_r) if you use libqhull_p or qh_QHpointer.
+Please convert to reentrant Qhull (libqhull_r).
 A new shell script, eg/make-qhull_qh.sh, recreates libqhull code from libqhull_r code.
 A directory-diff is a test that the conversion was correct.
 
