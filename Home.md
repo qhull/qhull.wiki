@@ -66,7 +66,7 @@ a top-level design for constructing the Voronoi diagram is C++.
 
 ## Previous Qhull releases
 
-[Qhull 2019.1](http://github.com/qhull/qhull/wiki/Qhull 2019.1) was a major release.  
+[Qhull 2019.1](https://github.com/qhull/qhull/wiki/Qhull%202019.1) was a major release.  
 It contained bug fixes and improvements to logging, error reporting, and merging.
 These changes were motivated by new test cases.  Most of the troublesome inputs consist of many points 
 approximately 1.0e-13 (scaled to the unit cube) from either nearby points or hyperplanes.  Such inputs lead 
