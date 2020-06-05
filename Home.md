@@ -1,12 +1,15 @@
 ## Qhull 2020.1 (8.0.0)
 
-Qhull 2020.1 2020/05/29 is available on github and www.qhull.org  
-* http://www.qhull.org/download
+Qhull 2020.1 2020/05/29 is available on github 
+* http://www.qhull.org/download/qhull-2020.1.zip
+* http://www.qhull.org/download/qhull-2020-src-8.0.0.tgz
+  21526ab21a654899aeceab85a9e55391 *qhull-2020.1/qhull-2020.1-zip.md5sum
+  5b97fdbad110936638c7c7578f367e44 *qhull-2020.1/qhull-2020-src-8.0.0-tgz.md5sum
+  cd2c4632e0c8820351f609c2ce1dc2aa *qhull-2020.1.zip
+  d74284d803e6ef6624e4a413d3ec05ab *qhull-2020-src-8.0.0.tgz
 * git clone git@github.com:qhull/qhull.git
 * git checkout 2020.1 # git checkout v8.0.0
-* [Known problems](http://www.qhull.org/news/qhull-news.html#problems) --
-[Fixed bugs](http://www.qhull.org/news/qhull-news.html#bugs) -- 
-[Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
+* [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
 * [How to debug Qhull](http://www.qhull.org/html/qh-code.htm#debug)
 * [Qhull on 64-bit computers](http://www.qhull.org/html/qh-code.htm#64bit)
 * [How to convert code to reentrant Qhull](http://www.qhull.org/html/qh-code.htm#convert)
