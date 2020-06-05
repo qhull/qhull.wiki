@@ -23,6 +23,9 @@ DESTDIR for staged installs, PREFIX, QhullExport, and CMAKE_CURRENT_SOURCE_DIR.
 A special thanks to T. Roehling for his help with the builds and I. Voutchkov for asking 
 how to display Voronoi diagrams with the C++ interface.
 
+"To do" in [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt) includes
+a top-level design for constructing the Voronoi diagram is C++.
+
 * QhullLinkedList::const_iterator fixed operator->().
 
 * RoadError::stringGlobalLog returns std::string instead of const char *
@@ -63,13 +66,9 @@ This reduces memory requirements and may be faster on older processors.
 * For programmers using [qh_findbestfacet](http://www.qhull.org/html/qh-code.htm#findfacet) to locate a Delaunay triangle:
   >qh_findbestfacet may return an adjacent triangle [F. Drielsma]
   
-"To do" in [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt) includes
-a top-level design for constructing the Voronoi diagram is C++.
-
 ## Previous Qhull releases
 
-[Qhull 2019.1](https://github.com/qhull/qhull/wiki/Qhull%202019.1) was a major release.  
-It contained bug fixes and improvements to logging, error reporting, and merging.
+[Qhull 2019.1](https://github.com/qhull/qhull/wiki/Qhull%202019.1) contained bug fixes and improvements to logging, error reporting, and merging.
 These changes were motivated by new test cases.  Most of the troublesome inputs consist of many points 
 approximately 1.0e-13 (scaled to the unit cube) from either nearby points or hyperplanes.  Such inputs lead 
 to many merges that eventually fail.  These inputs are unlikely to occur in practise.  Points substantially 
