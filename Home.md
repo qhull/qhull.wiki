@@ -68,11 +68,12 @@ This reduces memory requirements and may be faster on older processors.
   
 ## Previous Qhull releases
 
-[Qhull 2019.1](https://github.com/qhull/qhull/wiki/Qhull%202019.1) contained bug fixes and improvements to logging, error reporting, and merging.
+[Qhull 2019.1](https://github.com/qhull/qhull/wiki/Qhull%202019.1) contained numerous bug fixes
+and improvements to logging, error reporting, and merging.
 These changes were motivated by new test cases.  Most of the troublesome inputs consist of many points 
 approximately 1.0e-13 (scaled to the unit cube) from either nearby points or hyperplanes.  Such inputs lead 
-to many merges that eventually fail.  These inputs are unlikely to occur in practise.  Points substantially 
-closer or further apart are OK.  A future version of Qhull will include per-vertex joggle (like option '<a href="../html/qh-optq.htm#QJ">QJ</a>').
+to many merges that eventually fail.  These inputs are unlikely to occur in practice.  Points substantially 
+closer or further apart are OK.  A future version of Qhull will include per-vertex joggle (like option '<a href="http://www.qhull.org/html/qh-optq.htm#QJ">QJ</a>').
 
 Qhull 2015.2 fixed memory leaks reported by Marcos Sandim, the Cmake build reported by Niclas Rosenvik, and the DevStudio 2012 build.  It fixes the return type of QhullLinkedList::last() and back(), and includes <iterator> as requested by Ben Boeckel.  
 
