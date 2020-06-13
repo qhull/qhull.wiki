@@ -1,17 +1,12 @@
 ## Qhull 2020.1 (8.0.0)
 
-Qhull 2020.1 2020/05/29 is available on github 
-* http://www.qhull.org/download/qhull-2020.1.zip
-* http://www.qhull.org/download/qhull-2020-src-8.0.0.tgz
-```
-21526ab21a654899aeceab85a9e55391 *qhull-2020.1/qhull-2020.1-zip.md5sum
-5b97fdbad110936638c7c7578f367e44 *qhull-2020.1/qhull-2020-src-8.0.0-tgz.md5sum
-cd2c4632e0c8820351f609c2ce1dc2aa *qhull-2020.1.zip
-d74284d803e6ef6624e4a413d3ec05ab *qhull-2020-src-8.0.0.tgz
-```
+Qhull 2020.1 2020/05/29 is available on github and www.qhull.org  
+* http://www.qhull.org/download
 * git clone git@github.com:qhull/qhull.git
 * git checkout 2020.1 # git checkout v8.0.0
-* [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
+* [Known problems](http://www.qhull.org/news/qhull-news.html#problems) --
+[Fixed bugs](http://www.qhull.org/news/qhull-news.html#bugs) -- 
+[Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
 * [How to debug Qhull](http://www.qhull.org/html/qh-code.htm#debug)
 * [Qhull on 64-bit computers](http://www.qhull.org/html/qh-code.htm#64bit)
 * [How to convert code to reentrant Qhull](http://www.qhull.org/html/qh-code.htm#convert)
@@ -68,14 +63,16 @@ This reduces memory requirements and may be faster on older processors.
   
 ## Previous Qhull releases
 
-[Qhull 2019.1](https://github.com/qhull/qhull/wiki/Qhull%202019.1) contained numerous bug fixes
-and improvements to logging, error reporting, and merging.
+[Qhull 2019.1](http://github.com/qhull/qhull/wiki/Qhull%202019.1) contained numerous bug cfixes and improvements to logging, error reporting, and merging.
 These changes were motivated by new test cases.  Most of the troublesome inputs consist of many points 
 approximately 1.0e-13 (scaled to the unit cube) from either nearby points or hyperplanes.  Such inputs lead 
 to many merges that eventually fail.  These inputs are unlikely to occur in practice.  Points substantially 
-closer or further apart are OK.  A future version of Qhull will include per-vertex joggle (like option '<a href="http://www.qhull.org/html/qh-optq.htm#QJ">QJ</a>').
+closer or further apart are OK.  A future version of Qhull will include per-vertex joggle 
+(like option '<a href="http://www.qhull.org/html/qh-optq.htm#QJ">QJ</a>').
 
-Qhull 2015.2 fixed memory leaks reported by Marcos Sandim, the Cmake build reported by Niclas Rosenvik, and the DevStudio 2012 build.  It fixes the return type of QhullLinkedList::last() and back(), and includes 'iterator' as requested by Ben Boeckel.  
+Qhull 2015.2 fixed memory leaks reported by Marcos Sandim, the Cmake build reported by Niclas Rosenvik, and the DevStudio 2012 build.  
+It fixes the return type of QhullLinkedList::last() and back(), and 
+includes 'iterator' as requested by Ben Boeckel.  
 
 Qhull 2015.1 was the first release of Qhull's reentrant library, libqhull_r.   If you call Qhull from a
 program, you should use libqhull_r instead of libqhull or libqhullp.  The C++ interface uses libqhull_r. 
