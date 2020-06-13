@@ -53,7 +53,7 @@ and prevent further processing.  For a further discussion of known
 issues see [Limitations of merged facets](http://http://www.qhull.org/html/qh-impre.htm).
 
 These problems are 
-unlikely to occur in practise.  Most of the troublesome inputs consist of many points 
+unlikely to occur in practice.  Most of the troublesome inputs consist of many points 
 approximately 1.0e-13 (scaled to the unit cube) from either nearby points or hyperplanes.  Such inputs lead 
 to many merges that eventually fail.  Points substantially closer or further apart are OK.
 A future version of Qhull will include per-vertex joggle.  Per-vertex joggle can prevent precision errors, just
