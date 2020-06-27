@@ -63,7 +63,7 @@ This reduces memory requirements and may be faster on older processors.
   
 ## Previous Qhull releases
 
-[Qhull 2019.1](http://github.com/qhull/qhull/wiki/Qhull%202019.1) contained numerous bug cfixes and improvements to logging, error reporting, and merging.
+[Qhull 2019.1](http://github.com/qhull/qhull/wiki/Qhull%202019.1) contained numerous bug fixes and improvements to logging, error reporting, and merging.
 These changes were motivated by new test cases.  Most of the troublesome inputs consist of many points 
 approximately 1.0e-13 (scaled to the unit cube) from either nearby points or hyperplanes.  Such inputs lead 
 to many merges that eventually fail.  These inputs are unlikely to occur in practice.  Points substantially 
