@@ -43,6 +43,11 @@ These Java-style iterators copy the container instead of pointing to the contain
 
 Testing and example programs
 * user_eg3_r.cpp: Replaced C++11's range-based for loops with Qt's Java-style iterators for Qhull
+
+Documentation
+* See [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt) for updates to documentation and other changes.
+* For programmers using [qh_findbestfacet](http://www.qhull.org/html/qh-code.htm#findfacet) to locate a Delaunay triangle:
+  >qh_findbestfacet may return an adjacent triangle [F. Drielsma]
   
 ## Previous Qhull releases
 
