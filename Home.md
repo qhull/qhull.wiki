@@ -1,67 +1,55 @@
-## Qhull 2020.1 (8.0.0)
+## Qhull 8.0.1, prerelease of 2020.2
 
-Qhull 2020.1 2020/05/29 is available on github and www.qhull.org  
-* http://www.qhull.org/download
+Qhull 8.0.1 (prerelease of 2020.2 2020/07/24) is available on github 
+* http://www.qhull.org/download/qhull-2020.2.zip
+* http://www.qhull.org/download/qhull-2020-src-8.0.1.tgz
+```
+6a000771811cf619167d15ce168cda4a *qhull-2020.2/qhull-2020.2-zip.md5sum
+6d15e7f27392b031246701802f52866a *qhull-2020.2/qhull-2020-src-8.0.1-tgz.md5sum
+4e7309375ef92b5cc38f6e58e0b29611 *qhull-2020.2.zip
+de72c5e5ff243722be03d90af4ff1160 *qhull-2020-src-8.0.1.tgz
+```
 * git clone git@github.com:qhull/qhull.git
-* git checkout 2020.1 # git checkout v8.0.0
-* [Known problems](http://www.qhull.org/news/qhull-news.html#problems) --
-[Fixed bugs](http://www.qhull.org/news/qhull-news.html#bugs) -- 
-[Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
+* git checkout v8.0.1
+* [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
 * [How to debug Qhull](http://www.qhull.org/html/qh-code.htm#debug)
 * [Qhull on 64-bit computers](http://www.qhull.org/html/qh-code.htm#64bit)
 * [How to convert code to reentrant Qhull](http://www.qhull.org/html/qh-code.htm#convert)
 
-Qhull 2020.1 enhances the C++ interface with QhullUser and support for Voronoi diagrams.  See user_eg3
-for C++ examples.  Qhull builds support pkg-config, SONAME, 
-DESTDIR for staged installs, PREFIX, QhullExport, and CMAKE_CURRENT_SOURCE_DIR.
+Qhull 8.0.1 is a prerelease of Qhull 2020.2 2020/07/24.  Its C++ interface 
+supports C++98.   Its Java-style iterators use a copy constructor to avoid subtle
+errors due to memory management.
 
-A special thanks to T. Roehling for his help with the builds and I. Voutchkov for asking 
-how to display Voronoi diagrams with the C++ interface.
+Many thanks to G. Romualdi, S. Grein, Spacelm, M. Konecny, and T. Roehling for their suggestions 
+and push requests.  Qhull 8.0.1 removes an unnecessary dependency by the C++ interface.   
+Without the changes to user_eg3.cpp for C++98 support, the "gotchas"
+of the Java-style iterators would have remained in Qhull indefinitely.
 
-"To do" in [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt) includes
-a top-level design for constructing the Voronoi diagram is C++.
+Please report issues and suggestions for Qhull 2020.2.   
 
-* QhullLinkedList::const_iterator fixed operator->().
+CMakeLists.txt for Qhull 2020.2 will probably drop the CMake build of libqhull.so and libqhull_p.so.  
+Only libqhull_r.so should be deployed as a shared library.  All new code should 
+link to libqhull_r.so or libqhullstatic_r.a.  The other build targets will
+remain for those who need backward compatibility.
 
-* RoadError::stringGlobalLog returns std::string instead of const char *
+## Summary of changes for Qhull 8.0.1
 
-* QhullUser is a user-modifiable interface to Qhull using a custom qh_fprintf.  
-Option '[Ta](http://www.qhull.org/html/qh-optt.htm#Ta)' displays the message codes for Qhull output.
-qh_fprintf can trap these codes and transfer the data to QhullUser.
+C++ interface
+* QhullUser.h, user_eg3_r.cpp -- Removed C++11 dependencies [S. Grein, Spacelm #66,#67,#68]
+* Coordinates, PointCoordinates -- Removed the Java-style iterators due to an expensive
+copy constructor for std::vector.
+* QhullLinkedListIterator, QhullHyperplaneIterator, QhullPointIterator, QhullPointsIterator --
+These Java-style iterators copy the container instead of pointing to the container.
 
-* user_eg3 adds examples for convex hulls, Delaunay triangulations, and Voronoi diagrams.
-The examples can take their input from rbox or qhull.  'user_eg3 rbox' preserves the dimension for multiple options.
-
-* The new C++ methods are Qhull::isDelaunay, Qhull::prepareVoronoi, 
-QhullFacet::visitId, QhullFacet::nextFacet2d, QhullFacet::setFacetT, 
-QhullRidge::qh, QhullRidge::setRidgeT, and QhullVertex::setVertexT.
-
-* qh_order_vertexneighbors [io_r.c] orders facet neighbors of a vertex by 2-d (orientation), 3-d (adjacency), or n-d (f.visitid,id).
-
-* qh_nextfacet2d [poly2_r.c] returns 2-d facets and vertices in counter-clockwise order.
-
-* Qhull install adds pkg-config support via CMakeLists.txt and Makefile.  The template is qhull.pc.in.
-
-* CMakeLists.txt increases SOVERSION to 8.0.  Makefile reads SOVERSION from CMakeLists and creates a symbolic link for SONAME.  Qhull 2019.1 had ABI breakage that was not indicated by its SOVERSION 7.
-
-* CMakeLists.txt creates QhullExport/ for QhullConfig.  CMakeLists sets POSITION_INDEPENDENT_CODE for libqhullcpp.
-
-* Makefile supports GNU Makefile standards for DESTDIR and PREFIX.  Previous Qhull Makefiles used DESTDIR instead of PREFIX.
-
-* By default, Makefile compiles without -m32 and with -fpic.  Use variables M32 and FPIC for 32-bit builds without -fpic on 64-bit hosts.
-This reduces memory requirements and may be faster on older processors.
-
-* The -lm linker flag moved to the end of the linker command.
-
-* C source files on www.qhull.org link to function documentation
-([Functions](http://www.qhull.org/src/libqhull_r))
-
-* See [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt) for updates to documentation and other changes.
-
-* For programmers using [qh_findbestfacet](http://www.qhull.org/html/qh-code.htm#findfacet) to locate a Delaunay triangle:
-  >qh_findbestfacet may return an adjacent triangle [F. Drielsma]
+Testing and example programs
+* user_eg3_r.cpp: Replaced C++11's range-based for loops with Qt's Java-style iterators for Qhull
   
 ## Previous Qhull releases
+
+[Qhull 2020.1](http://github.com/qhull/qhull/wiki/Qhull%202020.1) 
+enhanced the C++ interface with QhullUser and additional support for Voronoi diagrams.  
+See user_eg3 for C++ examples.  Qhull builds support pkg-config, SONAME, 
+DESTDIR for staged installs, PREFIX, QhullExport, and CMAKE_CURRENT_SOURCE_DIR.
 
 [Qhull 2019.1](http://github.com/qhull/qhull/wiki/Qhull%202019.1) contained numerous bug fixes and improvements to logging, error reporting, and merging.
 These changes were motivated by new test cases.  Most of the troublesome inputs consist of many points 
@@ -92,4 +80,5 @@ Version 2015.0.1 increased the maximum vertex ID and ridge ID from 16M to 4G [H.
 
 Comments, errors, suggestions are welcome.
 
-                                --Brad
+                                --Brad Barber
+
