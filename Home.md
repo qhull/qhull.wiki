@@ -21,13 +21,13 @@ supports C++98.   Its Java-style iterators use a copy constructor to avoid subtl
 errors due to memory management.
 
 Many thanks to G. Romualdi, S. Grein, Spacelm, M. Konecny, and T. Roehling for their suggestions 
-and push requests.  Qhull 8.0.1 removes an unnecessary dependency by the C++ interface.   
-Without the changes to user_eg3.cpp for C++98 support, the "gotchas"
-of the Java-style iterators would have remained in Qhull indefinitely.
+and push requests. Qhull 8.0.1 removes an unnecessary dependency by the C++ interface. Without 
+the changes to user_eg3.cpp for C++98 support, the "gotchas" of the Java-style iterators 
+would have remained in Qhull indefinitely.
 
 Please report issues and suggestions for Qhull 2020.2.   
 
-CMakeLists.txt for Qhull 2020.2 will probably drop the CMake build of libqhull.so and libqhull_p.so.  
+CMakeLists.txt for Qhull 2020.2 will probably drop the CMake build of libqhull.so and libqhull_p.so.
 Only libqhull_r.so should be deployed as a shared library.  All new code should 
 link to libqhull_r.so or libqhullstatic_r.a.  The other build targets will
 remain for those who need backward compatibility.
