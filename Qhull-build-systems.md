@@ -1,7 +1,5 @@
-## Qhull build systems
-
 Qhull provides eight builds: `Cmake`, `make`, `make qhullx`, `libqhull/ make`, `libqhull_r/ make`, 
-`DevStudio` 32-bit and 64-bit, and `Qt Creator`.
+`DevStudio` 32-bit and 64-bit, and `Qt Creator`.  See README.txt for usage notes.
 These builds are inconsistent in what they produce.
 
 - The *Qhull programs* are `qconvex`, `qdelaunay`, `qhalf`, `qhull`, `qvoronoi`, and `rbox`.
