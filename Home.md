@@ -12,6 +12,7 @@ de72c5e5ff243722be03d90af4ff1160 *qhull-2020-src-8.0.1.tgz
 * git clone git@github.com:qhull/qhull.git
 * git checkout v8.0.1
 * [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
+* [Qhull build systems](http://github.com/qhull/qhull/wiki/Qhull%20build%20systems) 
 * [How to debug Qhull](http://www.qhull.org/html/qh-code.htm#debug)
 * [Qhull on 64-bit computers](http://www.qhull.org/html/qh-code.htm#64bit)
 * [How to convert code to reentrant Qhull](http://www.qhull.org/html/qh-code.htm#convert)
