@@ -22,14 +22,15 @@ supports C++98.   Its Java-style iterators use a copy constructor to avoid subtl
 errors due to memory management.
 
 Many thanks to G. Romualdi, S. Grein, Spacelm, M. Konecny, and T. Roehling for their suggestions 
-and push requests. Qhull 8.0.1 removes an unnecessary dependency by the C++ interface. Without 
-the changes to user_eg3.cpp for C++98 support, the "gotchas" of the Java-style iterators 
+and push requests. Qhull 8.0.1 removes an unnecessary dependency by the C++ interface on C++11. Without 
+these changes to user_eg3.cpp, the old "gotchas" of Qhull's Java-style iterators 
 would have remained in Qhull indefinitely.
 
 Please report issues and suggestions for Qhull 2020.2.   
 
-CMakeLists.txt for Qhull 2020.2 will probably drop the CMake build of libqhull.so and libqhull_p.so.
-Only libqhull_r.so should be deployed as a shared library.  All new code should 
+[Inconsistent builds #77](https://github.com/qhull/qhull/issues/77) --
+CMakeLists.txt for Qhull 2020.2 will probably drop the CMake build of libqhull.so 
+and libqhull_p.so. Only libqhull_r.so should be deployed as a shared library.  All new code should 
 link to libqhull_r.so or libqhullstatic_r.a.  The other build targets will
 remain for those who need backward compatibility.
 
@@ -43,7 +44,7 @@ copy constructor for std::vector.
 These Java-style iterators copy the container instead of pointing to the container.
 
 Testing and example programs
-* user_eg3_r.cpp: Replaced C++11's range-based for loops with Qt's Java-style iterators for Qhull
+* user_eg3_r.cpp: Replaced C++11's range-based-for-loops with Qhull's Qt/Java-style iterators.
 
 Documentation
 * See [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt) for updates to documentation and other changes.
@@ -53,9 +54,9 @@ Documentation
 ## Previous Qhull releases
 
 [Qhull 2020.1](http://github.com/qhull/qhull/wiki/Qhull%202020.1) 
-enhanced the C++ interface with QhullUser and additional support for Voronoi diagrams.  
-See user_eg3 for C++ examples.  Qhull builds support pkg-config, SONAME, 
-DESTDIR for staged installs, PREFIX, QhullExport, and CMAKE_CURRENT_SOURCE_DIR.
+enhanced the C++ interface (QhullUser.cpp and additional support for
+Voronoi diagrams).  See user_eg3 for C++ examples.  The build systems for Qhull support
+pkg-config, SONAME, DESTDIR (staged installs), PREFIX, QhullExport, and CMAKE_CURRENT_SOURCE_DIR.
 
 [Qhull 2019.1](http://github.com/qhull/qhull/wiki/Qhull%202019.1) contained numerous bug fixes and improvements to logging, error reporting, and merging.
 These changes were motivated by new test cases.  Most of the troublesome inputs consist of many points 
@@ -64,9 +65,9 @@ to many merges that eventually fail.  These inputs are unlikely to occur in prac
 closer or further apart are OK.  A future version of Qhull will include per-vertex joggle 
 (like option '<a href="http://www.qhull.org/html/qh-optq.htm#QJ">QJ</a>').
 
-Qhull 2015.2 fixed memory leaks reported by Marcos Sandim, the Cmake build reported by Niclas Rosenvik, and the DevStudio 2012 build.  
-It fixes the return type of QhullLinkedList::last() and back(), and 
-includes 'iterator' as requested by Ben Boeckel.  
+Qhull 2015.2 fixed memory leaks reported by Marcos Sandim, the Cmake build reported
+by Niclas Rosenvik, and the DevStudio 2012 build. It fixes the return type of
+QhullLinkedList::last() and back(), and includes 'iterator' as requested by Ben Boeckel.  
 
 Qhull 2015.1 was the first release of Qhull's reentrant library, libqhull_r.   If you call Qhull from a
 program, you should use libqhull_r instead of libqhull or libqhullp.  The C++ interface uses libqhull_r. 
@@ -83,6 +84,8 @@ Version 2015.0.6 makes it easier to remove references to exit(), stderr, and std
 instances of stderr (to initialize a null FILE* parameter) [D. Sterratt].
 
 Version 2015.0.1 increased the maximum vertex ID and ridge ID from 16M to 4G [H. Strandenes, C. Cantwell]
+
+See [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt) for Qhull 2.0 (1994) to Qhull 2012.1.
 
 Comments, errors, suggestions are welcome.
 
