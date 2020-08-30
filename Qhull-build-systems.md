@@ -14,10 +14,11 @@ and `libqhullstatic_rd.a`.
 The Qhull programs and test programs link to different versions of Qhull.
 
 - *Non-relocatable Qhull*
-is the fastest.  It should only be used for stand-alone programs that interface 
-with Qhull as-is.  Non-relocatable Qhull uses a global, statically-allocated, data structure of type `qhT`.
+is the fastest version of Qhull.  It should only be used for stand-alone programs that use Qhull
+without additional user code.  The global data structure, `qhT`, is statically allocated.
   
-- *Relocatable Qhull* is the most flexible. Relocatable Qhull is used for user code and the C++ interface. The global data structure, `qhT`, is dynamically
+- *Relocatable Qhull* is the most flexible version of Qhull. Relocatable Qhull is used for user
+code and the C++ interface. The global data structure, `qhT`, is dynamically
 allocated.  Relocatable Qhull contains the same functions as non-relocatable Qhull. The first parameter of each function is a pointer to `qhT`.  
 
 The Qhull builds produce shared libraries, static libraries, and programs.
@@ -29,23 +30,26 @@ The Qhull builds produce shared libraries, static libraries, and programs.
 - The Qhull programs `qhull`, `testqset_r`, and `user_eg2` statically link to relocatable Qhull.
 - The test program `user_eg` dynamically links to the shared library `libqhull_r.so`.
 - The C++ programs `user_eg3` and `qhulltest` statically link to `libqhullcpp` and relocatable Qhull.
+- `qconvex`, `qdelaunay`, `qhalf`, `qvoronoi`, `rbox`, `user_eg`, and `user_eg2` may be linked to either relocatable or non-relocatable Qhull.
 
-Qhull 2012.1 and earlier did not include relocatable Qhull. In place of relocatable 
-Qhull, older versions of Qhull included a pointer version.  The pointer version of Qhull `libqhull_p.so` 
-and `libqhullstatic_p` is not supported.  
+Qhull 2012.1 and earlier included a pointer version of Qhull.  They did not include 
+relocatable Qhull.  The global data structure, `qhT`, was referenced through a global
+pointer, `qh_qh`, thus allowing dynamic allocation.   The pointer version of Qhull, 
+`libqhull_p.so`, and `libqhullstatic_p` are not supported.
 
-Due to this history, the code for non-relocatable Qhull uses a macro `qh` to access 
-either the static data structure `qhT` or a global pointer to `qhT`.  For example
+Due to the pointer version of Qhull, the code for non-relocatable Qhull uses a macro `qh`
+for every reference to `qhT`.   The setting `qh_QHpointer` [`user.h`] determines whether `qh`
+is the global pointer `qhT *qh_qh` or the global data structure `qhT qh_qh`.  For example
 ```
     qh QHULLfinished= True;
 ```
 
 All new code for Qhull should be written for relocatable Qhull.  
 
-The non-relocatable version of Qhull is only supported as the static library `libqhullstatic.a`.
+The non-relocatable version of Qhull is supported via the static library `libqhullstatic.a`.
 
-Some of the build systems produce shared libraries `libqhull.so`
-and `libqhull_p.so` for non-relocatable Qhull.
+Some of the build systems may produce non-relocatable, shared libraries: `libqhull.so`
+and `libqhull_p.so`.
 
 ## Contents of each Qhull build
 
@@ -324,7 +328,7 @@ Makefile (make install)
 
 Three simplified builds are provided for Qhull.  
 
-`make qhullx` produces the Qhull programs as well as testqset, and testqset_r in the 'bin' directory.  
+`make qhullx` produces the Qhull programs as well as testqset and testqset_r in the 'bin' directory.  
 These files are the same as in the 'make' build (i.e., they are built from the same .o files).
 
 ````
@@ -341,8 +345,8 @@ Makefile (make qhullx)
     -rwxr-xr-x 1 bbarber 197121   95858 Aug 11 18:57  ../qhull/bin/testqset_r.exe*
 ````
 
-`make` in 'src/libqhull' produces the Qhull
-programs, testqset, and libqhullstatic.a.  The programs and library use non-relocatable Qhull.
+`src/libqhull/Makefile` produces the Qhull
+programs as well as testqset and libqhullstatic.a.  The programs and library use non-relocatable Qhull.
 The 'install' target copies the Qhull programs,
 static library, include files, pkg-config file, and Qhull documentation to
 PREFIXDIR (/usr/local/bin, /usr/local/lib, /usr/local/include/libqhull, /usr/local/include/libqhull/pkgconfig, 
@@ -358,6 +362,7 @@ src/libqhull/Makefile (make SO=dll, make install)
     -rwxr-xr-x 1 bbarber 197121 524445 Aug  6 21:56 /usr/local/bin/qhull.exe*
     -rwxr-xr-x 1 bbarber 197121 519807 Aug  6 21:56 /usr/local/bin/qvoronoi.exe*
     -rwxr-xr-x 1 bbarber 197121 536647 Aug  6 21:56 /usr/local/bin/rbox.exe*
+    -rw-r--r-- 1 bbarber 197121   1457 May 24 15:59 /usr/local/include/libqhull/DEPRECATED.txt
     -rw-r--r-- 1 bbarber 197121   7740 Aug  6 21:56 /usr/local/include/libqhull/geom.h
     -rw-r--r-- 1 bbarber 197121   8011 Aug  6 21:56 /usr/local/include/libqhull/io.h
     -rw-r--r-- 1 bbarber 197121  61151 Aug  6 21:56 /usr/local/include/libqhull/libqhull.h
@@ -410,8 +415,8 @@ src/libqhull/Makefile (make SO=dll, make install)
     -rw-r--r-- 1 bbarber 197121   4565 Jan  2  2016 /usr/local/share/man/man1/rbox.1
 ````
 
-`make` in 'src/libqhull_r' produces the Qhull
-programs, testqset_r, and libqhullstatic_r.a.  The programs and library use relocatable Qhull.
+`src/libqhull_r/Makefile` produces the Qhull
+programs as well as testqset_r and libqhullstatic_r.a.  The programs and library use relocatable Qhull.
 The 'install' target copies the Qhull programs,
 static library, include files, pkg-config files, and Qhull documentation to
 PREFIXDIR (/usr/local/bin, /usr/local/lib, /usr/local/include/libqhull, /usr/local/include/libqhull/pkgconfig, 
