@@ -38,7 +38,7 @@ pointer, `qh_qh`, thus allowing dynamic allocation.   The pointer version of Qhu
 `libqhull_p.so`, and `libqhullstatic_p` are not supported.
 
 Due to the pointer version of Qhull, the code for non-reentrant Qhull uses a macro `qh`
-for every reference to `qhT`.   The `user.h` setting `qh_QHpointer` determines whether `qh_qh`
+for every reference to `qhT`.   The user setting `qh_QHpointer` determines whether `qh_qh`
 is the global pointer `qhT *qh_qh` or the global data structure `qhT qh_qh`.  For example
 ```
     qh QHULLfinished= True;
