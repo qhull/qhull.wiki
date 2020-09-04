@@ -1,52 +1,71 @@
-## Qhull 8.0.1, prerelease of 2020.2
+## Qhull 2020.2 2020/08/31 (8.0.2)
 
-Qhull 8.0.1 (prerelease of 2020.2 2020/07/24) is available on github 
+Qhull 2020.2 2020/08/31 (8.0.2) is available on github 
 * http://www.qhull.org/download/qhull-2020.2.zip
-* http://www.qhull.org/download/qhull-2020-src-8.0.1.tgz
+* http://www.qhull.org/download/qhull-2020-src-8.0.2.tgz
 ```
-6a000771811cf619167d15ce168cda4a *qhull-2020.2/qhull-2020.2-zip.md5sum
-6d15e7f27392b031246701802f52866a *qhull-2020.2/qhull-2020-src-8.0.1-tgz.md5sum
-4e7309375ef92b5cc38f6e58e0b29611 *qhull-2020.2.zip
-de72c5e5ff243722be03d90af4ff1160 *qhull-2020-src-8.0.1.tgz
+4f68ebb4700849a548b332de500d42e9 *qhull-2020.2/qhull-2020.2-zip.md5sum
+ed767244864488d5e9a22dfa788663a9 *qhull-2020.2/qhull-2020-src-8.0.2-tgz.md5sum
+7ed0bcce474bf12f6fbb5b4093760f3d *qhull-2020.2.zip
+295f7332269a38279478f555cc185296 *qhull-2020-src-8.0.2.tgz
 ```
 * git clone git@github.com:qhull/qhull.git
-* git checkout v8.0.1
+* git checkout v8.0.2
 * [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
 * [Qhull build systems](http://github.com/qhull/qhull/wiki/Qhull%20build%20systems) 
 * [How to debug Qhull](http://www.qhull.org/html/qh-code.htm#debug)
 * [Qhull on 64-bit computers](http://www.qhull.org/html/qh-code.htm#64bit)
 * [How to convert code to reentrant Qhull](http://www.qhull.org/html/qh-code.htm#convert)
 
-Qhull 8.0.1 is a prerelease of Qhull 2020.2 2020/07/24.  Its C++ interface 
-supports C++98.   Its Java-style iterators use a copy constructor to avoid subtle
-errors due to memory management.
+Qhull 2020.2 2020/08/31 (8.0.2) updates Qhull's builds and its C++ interface.  
+
+Qhull's builds produce a shared library, libqhull_r.so (qhull_r.dll), several static libraries, and
+several applications using these libraries.  They do *not* produce deprecated libraries and applicatons: 
+libqhull.so, libqhull_p.so, qhull_p, qhullp, and user_egp.  Users of these libraries should convert 
+their code to reentrant Qhull (libqhull_r.so) or link to libqhullstatic.a.
+
+Qhull's Java-style iterators use a copy constructor to avoid subtle errors due to memory management.
+Its C++ interface is compatible with C++98.
 
 Many thanks to G. Romualdi, S. Grein, Spacelm, M. Konecny, and T. Roehling for their suggestions 
-and push requests. Qhull 8.0.1 removes an unnecessary dependency by the C++ interface on C++11. Without 
+and push requests. Qhull 8.0.1 removed an unnecessary dependency by the C++ interface on C++11. Without 
 these changes to user_eg3.cpp, the old "gotchas" of Qhull's Java-style iterators 
 would have remained in Qhull indefinitely.
 
 Please report issues and suggestions for Qhull 2020.2.   
 
-[Inconsistent builds #77](https://github.com/qhull/qhull/issues/77) --
-CMakeLists.txt for Qhull 2020.2 will probably drop the CMake build of libqhull.so 
-and libqhull_p.so. Only libqhull_r.so should be deployed as a shared library.  All new code should 
-link to libqhull_r.so or libqhullstatic_r.a.  The other build targets will
-remain for those who need backward compatibility.
+## Summary of changes for Qhull 2020.2
 
-## Summary of changes for Qhull 8.0.1
+All builds
+* Install of Qhull builds produce nearly the same results -- see [Qhull build systems](http://github.com/qhull/qhull/wiki/Qhull%20build%20systems) 
+* Qhull builds do not build deprecated libraries and applications (libqhull.so, libqhull_p.so, and qhull_p).
+  These targets and project files remain if needed.
+* Install the directory tree for documentation, including index.htm, README.txt, and Changes.txt
+* Do not install function documentation.  Use www.qhull.org for links to source files.
+
+CMake builds
+* Use same target name for Debug and non-Debug builds [Spacelm #76]
+* If "MSYS Makefiles", change the default CMAKE_INSTALL_PREFIX to "/usr/local"
+* Add 'uninstall' to delete the files listed in install_manifest.txt
+* Support parameters BUILD_STATIC_LIBS, BUILD_SHARED_LIBS, and LINK_APPS_SHARED [S. Bruens #69]
+* Moved qhull.pc.in into the build/ directory [T. Roehling #63]
 
 C++ interface
-* QhullUser.h, user_eg3_r.cpp -- Removed C++11 dependencies [S. Grein, Spacelm #66,#67,#68]
+* QhullUser.h, user_eg3_r.cpp -- Removed C++11 dependencies [G. Romualdi, S. Grein, Spacelm #66,#67,#68]
 * Coordinates, PointCoordinates -- Removed the Java-style iterators due to an expensive
 copy constructor for std::vector.
 * QhullLinkedListIterator, QhullHyperplaneIterator, QhullPointIterator, QhullPointsIterator --
-These Java-style iterators copy the container instead of pointing to the container.
+These Java-style iterators copy the container instead of pointing to the container.  This
+avoids subtle memory errors if passed a temporary value.
+* libqhullcpp/QhullSet.h -- For Qt, declare 'QList<T> toQList() const' to avoid a prototype error
 
 Testing and example programs
 * user_eg3_r.cpp: Replaced C++11's range-based-for-loops with Qhull's Qt/Java-style iterators.
 
 Documentation
+* Add [Qhull build systems](http://github.com/qhull/qhull/wiki/Qhull%20build%20systems) to the github wiki
+* Update the qhullcpp code example in qh-code.html [M. Konecny #71]
+* Various changes to README.txt
 * See [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt) for updates to documentation and other changes.
 * For programmers using [qh_findbestfacet](http://www.qhull.org/html/qh-code.htm#findfacet) to locate a Delaunay triangle:
   >qh_findbestfacet may return an adjacent triangle [F. Drielsma]
@@ -65,9 +84,9 @@ to many merges that eventually fail.  These inputs are unlikely to occur in prac
 closer or further apart are OK.  A future version of Qhull will include per-vertex joggle 
 (like option '<a href="http://www.qhull.org/html/qh-optq.htm#QJ">QJ</a>').
 
-Qhull 2015.2 fixed memory leaks reported by Marcos Sandim, the Cmake build reported
-by Niclas Rosenvik, and the DevStudio 2012 build. It fixes the return type of
-QhullLinkedList::last() and back(), and includes 'iterator' as requested by Ben Boeckel.  
+Qhull 2015.2 fixed memory leaks reported by Marcos Sandim, the CMake build reported by Niclas Rosenvik, and the DevStudio 2012 build.  
+It fixes the return type of QhullLinkedList::last() and back(), and 
+includes 'iterator' as requested by Ben Boeckel.  
 
 Qhull 2015.1 was the first release of Qhull's reentrant library, libqhull_r.   If you call Qhull from a
 program, you should use libqhull_r instead of libqhull or libqhullp.  The C++ interface uses libqhull_r. 
@@ -84,8 +103,6 @@ Version 2015.0.6 makes it easier to remove references to exit(), stderr, and std
 instances of stderr (to initialize a null FILE* parameter) [D. Sterratt].
 
 Version 2015.0.1 increased the maximum vertex ID and ridge ID from 16M to 4G [H. Strandenes, C. Cantwell]
-
-See [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt) for Qhull 2.0 (1994) to Qhull 2012.1.
 
 Comments, errors, suggestions are welcome.
 
