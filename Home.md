@@ -1,6 +1,6 @@
 ## Qhull 2020.2 2020/08/31 (8.0.2)
 
-Qhull 2020.2 2020/08/31 (8.0.2) is available on github 
+Qhull 2020.2 2020/08/31 (8.0.2) is available on GitHub 
 * http://www.qhull.org/download/qhull-2020.2.zip
 * http://www.qhull.org/download/qhull-2020-src-8.0.2.tgz
 ```
@@ -17,11 +17,11 @@ ed767244864488d5e9a22dfa788663a9 *qhull-2020.2/qhull-2020-src-8.0.2-tgz.md5sum
 * [Qhull on 64-bit computers](http://www.qhull.org/html/qh-code.htm#64bit)
 * [How to convert code to reentrant Qhull](http://www.qhull.org/html/qh-code.htm#convert)
 
-Qhull 2020.2 2020/08/31 (8.0.2) updates Qhull's builds and its C++ interface.  
+Qhull 2020.2 2020/08/31 (8.0.2) updates the builds and Qhull's C++ interface.  
 
 Qhull's builds produce a shared library, libqhull_r.so (qhull_r.dll), several static libraries, and
-several applications using these libraries.  They do *not* produce deprecated libraries and applicatons: 
-libqhull.so, libqhull_p.so, qhull_p, qhullp, and user_egp.  Users of these libraries should convert 
+several applications using these libraries.  They do *not* produce deprecated libraries: 
+libqhull.so, qhull.dll, libqhull_p.so, and qhull_p.dll.  Users of these libraries should convert 
 their code to reentrant Qhull (libqhull_r.so) or link to libqhullstatic.a.
 
 Qhull's Java-style iterators use a copy constructor to avoid subtle errors due to memory management.
@@ -38,17 +38,19 @@ Please report issues and suggestions for Qhull 2020.2.
 
 All builds
 * Install of Qhull builds produce nearly the same results -- see [Qhull build systems](http://github.com/qhull/qhull/wiki/Qhull%20build%20systems) 
-* Qhull builds do not build deprecated libraries and applications (libqhull.so, libqhull_p.so, and qhull_p).
-  These targets and project files remain if needed.
-* Install the directory tree for documentation, including index.htm, README.txt, and Changes.txt
-* Do not install function documentation.  Use www.qhull.org for links to source files.
+* Qhull builds do *not* produce deprecated libraries (libqhull.so, qhull.dll, libqhull_p.so, and qhull_p.dll).
+  These targets and project files remain available ([build/README-build.txt](https://github.com/qhull/qhull/blob/master/build/README-build.txt))
+* Install the documentation tree (index.htm, README.txt, Changes.txt, html/*, etc.)
+* Do not install function documentation.  Instead
+use [www.qhull.org/src/libqhull_r/](http://www.qhull.org/src/libqhull_r/index.htm).  It includes html links to source files.
 
 CMake builds
-* Use same target name for Debug and non-Debug builds [Spacelm #76]
+* Use the same target name for Debug and non-Debug builds [Spacelm #76]
+* Add parameters BUILD_STATIC_LIBS, BUILD_SHARED_LIBS, and LINK_APPS_SHARED [S. Bruens #69]
 * If "MSYS Makefiles", change the default CMAKE_INSTALL_PREFIX to "/usr/local"
 * Add 'uninstall' to delete the files listed in install_manifest.txt
-* Support parameters BUILD_STATIC_LIBS, BUILD_SHARED_LIBS, and LINK_APPS_SHARED [S. Bruens #69]
 * Moved qhull.pc.in into the build/ directory [T. Roehling #63]
+* Moved CMakeModules into the build/ directory
 
 C++ interface
 * QhullUser.h, user_eg3_r.cpp -- Removed C++11 dependencies [G. Romualdi, S. Grein, Spacelm #66,#67,#68]
@@ -63,7 +65,7 @@ Testing and example programs
 * user_eg3_r.cpp: Replaced C++11's range-based-for-loops with Qhull's Qt/Java-style iterators.
 
 Documentation
-* Add [Qhull build systems](http://github.com/qhull/qhull/wiki/Qhull%20build%20systems) to the github wiki
+* Add [Qhull build systems](http://github.com/qhull/qhull/wiki/Qhull%20build%20systems) to the GitHub wiki
 * Update the qhullcpp code example in qh-code.html [M. Konecny #71]
 * Various changes to README.txt
 * See [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt) for updates to documentation and other changes.
@@ -73,8 +75,8 @@ Documentation
 ## Previous Qhull releases
 
 [Qhull 2020.1](http://github.com/qhull/qhull/wiki/Qhull%202020.1) 
-enhanced the C++ interface (QhullUser.cpp and additional support for
-Voronoi diagrams).  See user_eg3 for C++ examples.  The build systems for Qhull support
+enhanced the C++ interface (QhullUser.cpp with additional support for
+Voronoi diagrams).  See user_eg3 for C++ examples.  The build systems provide support for
 pkg-config, SONAME, DESTDIR (staged installs), PREFIX, QhullExport, and CMAKE_CURRENT_SOURCE_DIR.
 
 [Qhull 2019.1](http://github.com/qhull/qhull/wiki/Qhull%202019.1) contained numerous bug fixes and improvements to logging, error reporting, and merging.
@@ -84,12 +86,12 @@ to many merges that eventually fail.  These inputs are unlikely to occur in prac
 closer or further apart are OK.  A future version of Qhull will include per-vertex joggle 
 (like option '<a href="http://www.qhull.org/html/qh-optq.htm#QJ">QJ</a>').
 
-Qhull 2015.2 fixed memory leaks reported by Marcos Sandim, the CMake build reported by Niclas Rosenvik, and the DevStudio 2012 build.  
-It fixes the return type of QhullLinkedList::last() and back(), and 
+Qhull 2015.2 fixed memory leaks reported by Marcos Sandim; the CMake build reported by Niclas Rosenvik; and the 
+DevStudio 2012 build.  It fixes the return type of QhullLinkedList::last() and back() and
 includes 'iterator' as requested by Ben Boeckel.  
 
 Qhull 2015.1 was the first release of Qhull's reentrant library, libqhull_r.   If you call Qhull from a
-program, you should use libqhull_r instead of libqhull or libqhullp.  The C++ interface uses libqhull_r. 
+program, you should use libqhull_r instead of libqhull or libqhull_p.  The C++ interface uses libqhull_r. 
 
 libqhull_r does not use global variables.  Instead, a qhT pointer is the first argument to each procedure.  This approach was pioneered by Pete Klosterman in 2010.
 
