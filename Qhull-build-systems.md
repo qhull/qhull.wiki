@@ -20,11 +20,11 @@ without additional user code.  The global data structure, `qhT`, is statically a
 code and the C++ interface. The global data structure, `qhT`, is dynamically
 allocated.  Reentrant Qhull contains the same functions as non-reentrant Qhull. The first parameter of each function is a pointer to `qhT`.  
 
-The Qhull builds produce shared libraries, static libraries, and programs.
+The Qhull builds produce a shared library, static libraries, and programs.
 - `libqhull_r.so` is the shared library for reentrant Qhull.  
 - `libqhullstatic.a` is the static library for non-reentrant Qhull
 - `libqhullstatic_r.a` is the static library for reentrant Qhull
-- `libqhullcpp.a` is the static library for the C++ interface.  It links to `libqhullstatic_r.a`.
+- `libqhullcpp.a` is the static library for the C++ interface.  It requires `libqhullstatic_r.a`.
 - The Qhull programs `qconvex`, `qdelaunay`, `qhalf`, `qvoronoi`, `rbox`, and `testqset` statically link to non-reentrant Qhull.
 - The Qhull programs `qhull`, `testqset_r`, and `user_eg2` statically link to reentrant Qhull.
 - The test program `user_eg` dynamically links to the shared library `libqhull_r.so`.
@@ -34,7 +34,7 @@ The Qhull builds produce shared libraries, static libraries, and programs.
 Qhull 2012.1 and earlier did not include reentrant Qhull.  They included a pointer
 version of Qhull.  The global data structure, `qhT`, was referenced through a global
 pointer, `qh_qh`, thus allowing dynamic allocation.   The pointer version of Qhull, 
-`libqhull_p.so`, and `libqhullstatic_p` are not supported.
+`libqhull_p.so` and `libqhullstatic_p`, is not supported.
 
 Due to the pointer version of Qhull, the code for non-reentrant Qhull uses a macro `qh`
 for every reference to `qhT`.   The user setting `qh_QHpointer` determines whether `qh_qh`
@@ -47,7 +47,7 @@ All new code for Qhull should be written for reentrant Qhull.
 
 The non-reentrant version of Qhull is supported via the static library `libqhullstatic.a`.
 
-Some of the build systems may produce non-reentrant, shared libraries `libqhull.so`
+Some of the build systems can produce non-reentrant, shared libraries `libqhull.so`
 and `libqhull_p.so`.
 
 ## Contents of each Qhull build
