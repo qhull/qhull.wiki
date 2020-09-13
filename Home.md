@@ -1,23 +1,19 @@
 ## Qhull 2020.2 2020/08/31 (8.0.2)
 
-Qhull 2020.2 2020/08/31 (8.0.2) is available on GitHub 
-* http://www.qhull.org/download/qhull-2020.2.zip
-* http://www.qhull.org/download/qhull-2020-src-8.0.2.tgz
-```
-4f68ebb4700849a548b332de500d42e9 *qhull-2020.2/qhull-2020.2-zip.md5sum
-ed767244864488d5e9a22dfa788663a9 *qhull-2020.2/qhull-2020-src-8.0.2-tgz.md5sum
-7ed0bcce474bf12f6fbb5b4093760f3d *qhull-2020.2.zip
-295f7332269a38279478f555cc185296 *qhull-2020-src-8.0.2.tgz
-```
+Qhull 2020.2 2020/08/31 (8.0.2) is available on github and www.qhull.org  
+* http://www.qhull.org/download
 * git clone git@github.com:qhull/qhull.git
-* git checkout v8.0.2
-* [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
+* git checkout 2020.2 # git checkout v8.0.2
+* [Known problems](http://www.qhull.org/news/qhull-news.html#problems) --
+[Fixed bugs](http://www.qhull.org/news/qhull-news.html#bugs) -- 
+[Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
 * [Qhull build systems](http://github.com/qhull/qhull/wiki/Qhull%20build%20systems) 
+* [Calling Qhull from C++ programs](http://www.qhull.org/html/qh-code.htm#cpp)
 * [How to debug Qhull](http://www.qhull.org/html/qh-code.htm#debug)
 * [Qhull on 64-bit computers](http://www.qhull.org/html/qh-code.htm#64bit)
 * [How to convert code to reentrant Qhull](http://www.qhull.org/html/qh-code.htm#convert)
 
-Qhull 2020.2 2020/08/31 (8.0.2) updates the builds and Qhull's C++ interface.  
+Qhull 2020.2 2020/08/31 (8.0.2) updates Qhull's builds and Qhull's C++ interface.  
 
 Qhull's builds produce a shared library, libqhull_r.so (qhull_r.dll), several static libraries, and
 several applications using these libraries.  They do *not* produce deprecated libraries: 
@@ -69,6 +65,7 @@ Documentation
 * Update the qhullcpp code example in qh-code.html [M. Konecny #71]
 * Various changes to README.txt
 * See [Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt) for updates to documentation and other changes.
+
 * For programmers using [qh_findbestfacet](http://www.qhull.org/html/qh-code.htm#findfacet) to locate a Delaunay triangle:
   >qh_findbestfacet may return an adjacent triangle [F. Drielsma]
   
