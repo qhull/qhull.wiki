@@ -1,10 +1,8 @@
 ## Qhull 8.1_alpha1 2021/09/27
 
-NOTE: Due to package issues (#98), this version will likely change to v8.1.alpha1.  Comments welcome at Issue #97
-
 Tag Qhull #head for the github additions to Qhull [S.J. Johnson #97]
 
-Testing is postponed to the next release of Qhull (hopefully 2022).  
+Testing is postponed to the next release of Qhull (hopefully 2022.1).  
 
 These changes to v8.0.2 (Qhull 2020.2.r) should not adversely affect v8.0.2 code.
 
