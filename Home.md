@@ -1,18 +1,24 @@
-## Qhull 8.1-alpha2 2023/01/01
+## Qhull 8.1-alpha3 2023/01/02
 
 Testing is postponed to the next release of Qhull (2023.1).  
 
 Reviewed and wrote comments for open issues #121 and earlier.
 
 These changes to v8.0.2 (Qhull 2020.2.r) should not adversely affect v8.0.2 code.
-- QhullUser.cpp: redefine snprintf as sprintf_s for VS2010 and earlier [cmF3 #103]
-- QhullLinkeList.h, QhullSet.h: remove unused type parameters from inside a class template [E. Lorenz, J. Nimmer #122, P. Jia] 
+- user_r.h, user.h -- Fix header comment for REALmax, REALmin and REALepsilon
+- global_r.c, global.c -- Update qh_version2 and new date for qh_version
+- CMakeLists.txt -- Update qhull_VERSION
+- README.txt -- CMakeCache.txt is in the build/ directory
 
-Additions to
-- qhull_r-exports.def: include new symbols from accessors_r.h [J. Heiskala #105]
+## Qhull 8.1-alpha2 2023/01/01
+
+These changes to v8.0.2 (Qhull 2020.2.r) should not adversely affect v8.0.2 code.
+- QhullUser.cpp -- Redefine snprintf as sprintf_s for VS2010 and earlier [cmF3 #103]
+- QhullLinkeList.h, QhullSet.h -- Remove unused type parameters from inside a class template [E. Lorenz, J. Nimmer #122, P. Jia] 
+- qhull_r-exports.def -- Add new symbols from accessors_r.h [J. Heiskala #105]
 
 CMakeLists.txt
-- define 'uninstall' target if not previously defined [F. Ramano #111]
+- Define 'uninstall' target if not previously defined [F. Ramano #111]
 - Add QHULL_ENABLE_TESTING to disable testing if needed [F. Ramano #112]
 - Replace 'install' directory with INCLUDE_INSTALL_DIR [R. Wittmaack #113, O. Poplawski #123]
 - Move 'cmake_minimum_required' to the first instruction [spacelm #120]
@@ -30,21 +36,22 @@ Tag Qhull #head for the github additions to Qhull [S.J. Johnson #97]
 Testing is postponed to the next release of Qhull.
 
 These changes to v8.0.2 (Qhull 2020.2.r) should not adversely affect v8.0.2 code.
-- global_r.c, global.c: update qh_version2 and new date for qh_version
-- CMakeLists.txt: update qhull_VERSION and qhull_SOVERSION
--   Change MSVC to WIN32 for dllimport attribute [B. Nath #80]
--   Add BUNDLE DESTINATION to install(QhullTargets) for iOS [#90] 
--   Define CMAKE_INSTALL_NAME_DIR enabling default set_target_properties [B. Boeckel #94]
--   Define CMAKE_INSTALL_RPATH, CMAKE_INSTALL_RPATH_USE_LINK_PATH. CMAKE_BUILD_WITH_INSTALL_RPATH [#94]
+- global_r.c, global.c -- Update qh_version2 and new date for qh_version
 
-Additions to 
+Additions
 - accessors_r.h/.c -- Accessor functions for qhull integration [S. Johnson, B. Legat #89]
 - qhull_r-exports.def -- Add some missing symbols: qh_memcheck and qh_setendpointer [F. Facioni #93]
 
+CMakeLists.txt
+- Update qhull_VERSION and qhull_SOVERSION
+- Change MSVC to WIN32 for dllimport attribute [B. Nath #80]
+- Add BUNDLE DESTINATION to install(QhullTargets) for iOS [#90] 
+- Define CMAKE_INSTALL_NAME_DIR enabling default set_target_properties [B. Boeckel #94]
+- Define CMAKE_INSTALL_RPATH, CMAKE_INSTALL_RPATH_USE_LINK_PATH. CMAKE_BUILD_WITH_INSTALL_RPATH [#94]
+
 Documentation changes
-- user_r.c,user_eg2_r.c: Replace -REALmin with -REALmax in two error messages [S. Hutter #87]
+- user_r.c,user_eg2_r.c -- Replace -REALmin with -REALmax in two error messages [S. Hutter #87]
 - Fixed various spelling errors in code comments and Changes.txt [luzpaz #84]
-- user_r.h: Replace qh_REALmax,qh_REALmin,qh_REALepsilon with REALmax,REALmin,REALepsilon in header comment
 
 ## Qhull 2020.2 2020/08/31 (8.0.2)
 
