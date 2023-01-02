@@ -1,11 +1,35 @@
-## Qhull 8.1_alpha1 2021/09/27
+## Qhull 8.1-alpha2 2022/01/01
+
+Testing is postponed to the next release of Qhull (2023.1).  
+
+Reviewed and wrote comments for open issues #121 and earlier.
+
+These changes to v8.0.2 (Qhull 2020.2.r) should not adversely affect v8.0.2 code.
+- QhullUser.cpp: redefine snprintf as sprintf_s for VS2010 and earlier [cmF3 #103]
+- QhullLinkeList.h, QhullSet.h: remove unused type parameters from inside a class template [E. Lorenz, J. Nimmer #122, P. Jia] 
+
+Additions
+- qhull_r-exports.def: include new symbols from accessors_r.h [J. Heiskala #105]
+
+CMakeLists.txt
+- define 'uninstall' target if not previously defined [F. Ramano #111]
+- Add QHULL_ENABLE_TESTING to disable testing if needed [F. Ramano #112]
+- Replace 'install' directory with INCLUDE_INSTALL_DIR [R. Wittmaack #113, O. Poplawski #123]
+- Move 'cmake_minimum_required' to the first instruction [spacelm #120]
+- Use ${LIB_INSTALL_DIR} for the CMake and PkgConfig install directories [O. Poplawski #123]
+- Add BUILD_APPLICATIONS to disable build of Qhull executables [M. Kuhn #124]
+
+Makefile
+- Add '-lm' for libqhull_r.so as done elsewhere [G. Zhang #114]
+- Use 'sed' to allow "8.1-alpha1" as qhull_VERSION in CMakeLists.txt [G. Zhang #115]
+
+## Qhull 8.1-alpha1 2021/09/27
 
 Tag Qhull #head for the github additions to Qhull [S.J. Johnson #97]
 
-Testing is postponed to the next release of Qhull (hopefully 2022.1).  
+Testing is postponed to the next release of Qhull
 
 These changes to v8.0.2 (Qhull 2020.2.r) should not adversely affect v8.0.2 code.
-
 - global_r.c, global.c: update qh_version2 and new date for qh_version
 - CMakeLists.txt: update qhull_VERSION and qhull_SOVERSION
 -   Change MSVC to WIN32 for dllimport attribute [B. Nath #80]
