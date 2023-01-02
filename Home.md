@@ -8,7 +8,7 @@ These changes to v8.0.2 (Qhull 2020.2.r) should not adversely affect v8.0.2 code
 - QhullUser.cpp: redefine snprintf as sprintf_s for VS2010 and earlier [cmF3 #103]
 - QhullLinkeList.h, QhullSet.h: remove unused type parameters from inside a class template [E. Lorenz, J. Nimmer #122, P. Jia] 
 
-Additions
+Additions to
 - qhull_r-exports.def: include new symbols from accessors_r.h [J. Heiskala #105]
 
 CMakeLists.txt
