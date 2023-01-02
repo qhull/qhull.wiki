@@ -27,7 +27,7 @@ Makefile
 
 Tag Qhull #head for the github additions to Qhull [S.J. Johnson #97]
 
-Testing is postponed to the next release of Qhull
+Testing is postponed to the next release of Qhull.
 
 These changes to v8.0.2 (Qhull 2020.2.r) should not adversely affect v8.0.2 code.
 - global_r.c, global.c: update qh_version2 and new date for qh_version
