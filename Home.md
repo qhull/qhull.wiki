@@ -1,8 +1,11 @@
-## Qhull 8.1-alpha4 2024/07/21
+## Qhull 8.1.alpha4 2024/07/22
 
 Testing is postponed to the next release of Qhull (2024.1).  
 
+Reviewed and wrote comments for open issues and pull requests from #144.
+
 Build changes to v8.0.2 (Qhull 2020.2.r) should not adversely affect v8.0.2 code.
+- Replaced tag 8.1-alpha4 with 8.1.alpha4 [T. Kloczek #106]
 - CMakeLists.txt: properly express dependency of qhullcpp to qhullstatic_r  [SpaceIm, M. Valgur #128] 
 - qhull-exports.def,*.def: Add DATA after qh_version and qh_version2 [B. Sanders #139]
 -  other symbols in *.def are CODE symbols exported to Windows
@@ -16,8 +19,6 @@ The other documentation changes should not be a problem.
 - qconvex,qhalf.htm: OFF format 'o' is points instead of vertices [B. Guang #134]
 
 ## Qhull 8.1-alpha3 2023/01/02
-
-Reviewed and wrote comments for open issues #121 and earlier.
 
 These changes to v8.0.2 (Qhull 2020.2.r) should not adversely affect v8.0.2 code.
 - user_r.h, user.h -- Fix header comment for REALmax, REALmin and REALepsilon
