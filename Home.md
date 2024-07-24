@@ -1,17 +1,23 @@
 ## Qhull's C++ interface
 
-Qhull is a C program with many options. Qhull includes a C++ interface that provides limited access to Qhull and its input generator, rbox.
+Qhull is a C program with many options. 
 
+Qhull includes a C++ interface that provides limited access to [Qhull](http://www.qhull.org/html/qhull.htm) and its [Rbox](http://www.qhull.org/html/rbox.htm) input generator.
 - [user_eg3_r.cpp](https://github.com/qhull/qhull/blob/master/src/user_eg3/user_eg3_r.cpp) Demonstrate rbox and qhull with C++.
 - [qtest-ok.txt](https://github.com/qhull/qhull/blob/master/eg/q_test-ok.txt) (line 723, "user_eg3") Output from user_eg3.
 - [Calling](http://www.qhull.org/html/qh-code.htm#cpp) Qhull from C++ programs.
-- [libqhullcpp](https://github.com/qhull/qhull/tree/master/src/libqhullcpp) C++ source files.
+- [libqhullcpp](https://github.com/qhull/qhull/tree/master/src/libqhullcpp) Links to C++ source files.
 - Missing C++ interface documentation by Doxygen or another Javadoc-style processor. You will need to read the code. The implementation is non-standard. You may need new methods to access Qhull functionality. See [#145](https://github.com/qhull/qhull/issues/145#issuecomment-2245561327).
 
 Please consider documenting, improving or rewriting the C++ interface. Many users will thank you. 
 
-Other development links
+Developer links
 - [Qhull](http://www.qhull.org/html/qh-code.htm#64bit) on 64-bit computers.
+- [unix_r.c](https://github.com/qhull/qhull/blob/master/src/qhull/unix_r.c) the Qhull program.
+- [user_eg_r.c](https://github.com/qhull/qhull/blob/master/src/user_eg/user_eg_r.c) Demonstrate rbox and qhull with qh_new_qhull()
+- [user_eg2_r.c](https://github.com/qhull/qhull/blob/master/src/user_eg2/user_eg2_r.c) Demonstrate rbox and qhull with C.
+- [libqhull_r.h](https://github.com/qhull/qhull/blob/master/src/libqhull_r/libqhull_r.h) User-level .h file with data structures. 
+- [user_r.h](https://github.com/qhull/qhull/blob/master/src/libqhull_r/user_r.h) User definable settings.
 - [user_r.c](https://github.com/qhull/qhull/blob/master/src/libqhull_r/user_r.c) Customize Qhull error message output.
 - [usermem_r.c](https://github.com/qhull/qhull/blob/master/src/libqhull_r/usermem_r.c) Customize Qhull memory management.
 - [userprintf_r.c](https://github.com/qhull/qhull/blob/master/src/libqhull_r/userprintf_r.c) Customize Qhull output.
