@@ -4,7 +4,7 @@ Qhull is a C program with many options.
 
 Qhull includes a C++ interface that provides limited access to [Qhull](http://www.qhull.org/html/qhull.htm) and its [Rbox](http://www.qhull.org/html/rbox.htm) input generator.
 - [user_eg3_r.cpp](https://github.com/qhull/qhull/blob/master/src/user_eg3/user_eg3_r.cpp) Demonstrate rbox and qhull with C++.
-- [qtest-ok.txt](https://github.com/qhull/qhull/blob/master/eg/q_test-ok.txt) (line 723, "user_eg3") Output from user_eg3.
+- [qtest-ok.txt](https://github.com/qhull/qhull/blob/master/eg/q_test-ok.txt) (line 723, "user_eg3") Test output from user_eg3 and other Qhull programs.
 - [Calling](http://www.qhull.org/html/qh-code.htm#cpp) Qhull from C++ programs.
 - [libqhullcpp](https://github.com/qhull/qhull/tree/master/src/libqhullcpp) Links to C++ source files.
 - Missing C++ interface documentation by Doxygen or another Javadoc-style processor. You will need to read the code. The implementation is non-standard. You may need new methods to access Qhull functionality. See [#145](https://github.com/qhull/qhull/issues/145#issuecomment-2245561327).
