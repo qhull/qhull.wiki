@@ -1,3 +1,23 @@
+## Qhull's C++ interface
+
+Qhull is a C program with many options. Qhull includes a C++ interface that provides limited access to Qhull and its input generator, rbox.
+
+- [user_eg3_r.cpp](https://github.com/qhull/qhull/blob/master/src/user_eg3/user_eg3_r.cpp) Demonstrate rbox and qhull with C++.
+- [qtest-ok.txt](https://github.com/qhull/qhull/blob/master/eg/q_test-ok.txt) (line 723, "user_eg3") Output from user_eg3.
+- [Calling](http://www.qhull.org/html/qh-code.htm#cpp) Qhull from C++ programs.
+- [libqhullcpp](https://github.com/qhull/qhull/tree/master/src/libqhullcpp) C++ source files.
+- Missing C++ interface documentation by Doxygen or another Javadoc-style processor. You will need to read the code. The implementation is non-standard. You may need new methods to access Qhull functionality. See [#145](https://github.com/qhull/qhull/issues/145#issuecomment-2245561327).
+
+Please consider documenting, improving or rewriting the C++ interface. Many users will thank you. 
+
+Other development links
+- [Qhull](http://www.qhull.org/html/qh-code.htm#64bit) on 64-bit computers.
+- [user_r.c](https://github.com/qhull/qhull/blob/master/src/libqhull_r/user_r.c) Customize Qhull error message output.
+- [usermem_r.c](https://github.com/qhull/qhull/blob/master/src/libqhull_r/usermem_r.c) Customize Qhull memory management.
+- [userprintf_r.c](https://github.com/qhull/qhull/blob/master/src/libqhull_r/userprintf_r.c) Customize Qhull output.
+- [userprintf_rbox_r.c](https://github.com/qhull/qhull/blob/master/src/libqhull_r/userprintf_rbox_r.c) Customize rbox output. 
+
+ 
 ## Qhull 8.1.alpha4 2024/07/22
 
 Testing is postponed to the next release of Qhull (2024.1).  
@@ -19,6 +39,8 @@ The other documentation changes should not be a problem.
 - qconvex,qhalf.htm: OFF format 'o' is points instead of vertices [B. Guang #134]
 
 ## Qhull 8.1-alpha3 2023/01/02
+
+Reviewed and wrote comments for open issues #121 and earlier.
 
 These changes to v8.0.2 (Qhull 2020.2.r) should not adversely affect v8.0.2 code.
 - user_r.h, user.h -- Fix header comment for REALmax, REALmin and REALepsilon
