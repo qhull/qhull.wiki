@@ -2,8 +2,8 @@
 
 Qhull is a C program with many options. 
 
-Qhull includes a C++ interface that provides limited access to [Qhull](http://www.qhull.org/html/qhull.htm) and its [Rbox](http://www.qhull.org/html/rbox.htm) input generator.
-- [user_eg3_r.cpp](https://github.com/qhull/qhull/blob/master/src/user_eg3/user_eg3_r.cpp) Demonstrate rbox and qhull with C++.
+Qhull includes a C++ interface for limited access to [Qhull](http://www.qhull.org/html/qhull.htm) and its [Rbox](http://www.qhull.org/html/rbox.htm) input generator.
+- [user_eg3_r.cpp](https://github.com/qhull/qhull/blob/master/src/user_eg3/user_eg3_r.cpp) C++ demonstration of rbox and qhull.
 - [qtest-ok.txt](https://github.com/qhull/qhull/blob/master/eg/q_test-ok.txt) (line 723, "user_eg3") Test output from user_eg3 and other Qhull programs.
 - [Calling](http://www.qhull.org/html/qh-code.htm#cpp) Qhull from C++ programs.
 - [libqhullcpp](https://github.com/qhull/qhull/tree/master/src/libqhullcpp) Links to C++ source files.
@@ -12,7 +12,14 @@ Qhull includes a C++ interface that provides limited access to [Qhull](http://ww
 Please consider documenting, improving or rewriting the C++ interface. Many users will thank you. 
 
 Developer links
+- [Known problems](http://www.qhull.org/news/qhull-news.html#problems) --
+[Fixed bugs](http://www.qhull.org/news/qhull-news.html#bugs) -- 
+[Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
 - [Qhull](http://www.qhull.org/html/qh-code.htm#64bit) on 64-bit computers.
+- [Qhull build systems](http://github.com/qhull/qhull/wiki/Qhull%20build%20systems) 
+- [How to debug Qhull](http://www.qhull.org/html/qh-code.htm#debug)
+
+Source files
 - [unix_r.c](https://github.com/qhull/qhull/blob/master/src/qhull/unix_r.c) the Qhull program.
 - [user_eg_r.c](https://github.com/qhull/qhull/blob/master/src/user_eg/user_eg_r.c) Demonstrate rbox and qhull with qh_new_qhull()
 - [user_eg2_r.c](https://github.com/qhull/qhull/blob/master/src/user_eg2/user_eg2_r.c) Demonstrate rbox and qhull with C.
