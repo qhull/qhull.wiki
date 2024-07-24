@@ -53,8 +53,6 @@ The other documentation changes should not be a problem.
 
 ## Qhull 8.1-alpha3 2023/01/02
 
-Reviewed and wrote comments for open issues #121 and earlier.
-
 These changes to v8.0.2 (Qhull 2020.2.r) should not adversely affect v8.0.2 code.
 - user_r.h, user.h -- Fix header comment for REALmax, REALmin and REALepsilon
 - global_r.c, global.c -- Update qh_version2 and new date for qh_version
