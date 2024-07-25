@@ -19,7 +19,7 @@ Developer links
 - [Qhull build systems](http://github.com/qhull/qhull/wiki/Qhull%20build%20systems) 
 - [How to debug Qhull](http://www.qhull.org/html/qh-code.htm#debug)
 
-Source files
+Other source files
 - [unix_r.c](https://github.com/qhull/qhull/blob/master/src/qhull/unix_r.c) the Qhull program.
 - [user_eg_r.c](https://github.com/qhull/qhull/blob/master/src/user_eg/user_eg_r.c) Demonstrate rbox and qhull with qh_new_qhull()
 - [user_eg2_r.c](https://github.com/qhull/qhull/blob/master/src/user_eg2/user_eg2_r.c) Demonstrate rbox and qhull with C.
