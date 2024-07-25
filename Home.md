@@ -12,9 +12,12 @@ Qhull includes a C++ interface for limited access to [Qhull](http://www.qhull.or
 Please consider documenting, improving or rewriting the C++ interface. Many users will thank you. 
 
 Developer links
-- [Known problems](http://www.qhull.org/news/qhull-news.html#problems) --
-[Fixed bugs](http://www.qhull.org/news/qhull-news.html#bugs) -- 
-[Changes.txt](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
+- [README](https://github.com/qhull/qhull/blob/master/README.txt) -- 
+[Programs](http://www.qhull.org/html/qh-quick.htm#programs) --
+[Options](http://www.qhull.org/html/qh-quick.htm#options) --
+[Changes](https://github.com/qhull/qhull/blob/master/src/Changes.txt) --
+[Known problems](http://www.qhull.org/news/qhull-news.html#problems) --
+[Fixed bugs](http://www.qhull.org/news/qhull-news.html#bugs)
 - [Qhull](http://www.qhull.org/html/qh-code.htm#64bit) on 64-bit computers.
 - [Qhull build systems](http://github.com/qhull/qhull/wiki/Qhull%20build%20systems) 
 - [How to debug Qhull](http://www.qhull.org/html/qh-code.htm#debug)
@@ -43,12 +46,10 @@ Build changes to v8.0.2 (Qhull 2020.2.r) should not adversely affect v8.0.2 code
 - qhull-exports.def,*.def: Add DATA after qh_version and qh_version2 [B. Sanders #139]
 -  other symbols in *.def are CODE symbols exported to Windows
 
-Documentation changed Q15 to Q17. A user may have fixed this problem in qh_initflags.
-Programs will need to be recompiled to pick the changes to 'help' and hidden_options
+Documentation changed to Q17 (was Q15). qh_initflags already sets the option as Q17.
+Help prompts and 'hidden_options' were updated.
 - libqhull_r.h,global_r,merge_r.c: Change Q15-check-duplicates to 'Q17' as coded [djerius #140]
 - qconvex_r,qdelaun_r,qhalf_r,unix_r,qvoronoi_r.c::hidden_options: Change Q15 to Q17
-
-The other documentation changes should not be a problem.
 - qconvex,qhalf.htm: OFF format 'o' is points instead of vertices [B. Guang #134]
 
 ## Qhull 8.1-alpha3 2023/01/02
