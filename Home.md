@@ -33,7 +33,7 @@ Other source files
  
 ## Qhull 8.1.alpha4 2024/07/22
 
-Testing is postponed to the next release of Qhull (2024.1).  
+Testing is postponed to the next release of Qhull (2024.1 or 2025.1).  
 
 Reviewed and wrote comments for open issues and pull requests from #144.
 
