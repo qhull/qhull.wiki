@@ -15,8 +15,8 @@ Developer links
 - [README](https://github.com/qhull/qhull/blob/master/README.txt) -- 
 [Programs](http://www.qhull.org/html/qh-quick.htm#programs) --
 [Options](http://www.qhull.org/html/qh-quick.htm#options) --
-[Changes](https://github.com/qhull/qhull/blob/master/src/Changes.txt) --
-[Known problems](http://www.qhull.org/news/qhull-news.html#problems) --
+[Changes](https://github.com/qhull/qhull/blob/master/src/Changes.txt)
+- [Known problems](http://www.qhull.org/news/qhull-news.html#problems) --
 [Fixed bugs](http://www.qhull.org/news/qhull-news.html#bugs)
 - [Qhull](http://www.qhull.org/html/qh-code.htm#64bit) on 64-bit computers.
 - [Qhull build systems](http://github.com/qhull/qhull/wiki/Qhull%20build%20systems) 
