@@ -12,4 +12,6 @@ www.qhull.org  [news](http://www.qhull.org/news)
 
 [Builds](http://github.com/qhull/qhull/wiki/Qhull%20build%20systems) 
 
+[Rework](http://github.com/qhull/qhull/wiki/Qhull%20rework%20suggestions)
+
 [ACM article (pdf)](https://dl.acm.org/authorize?N685077)
