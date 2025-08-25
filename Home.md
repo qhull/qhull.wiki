@@ -33,12 +33,31 @@ Other source files
 - [userprintf_r.c](https://github.com/qhull/qhull/blob/master/src/libqhull_r/userprintf_r.c) Customize Qhull output.
 - [userprintf_rbox_r.c](https://github.com/qhull/qhull/blob/master/src/libqhull_r/userprintf_rbox_r.c) Customize rbox output. 
 
- 
+## Qhull 8.1.alpha5 2025/08/24
+
+Testing is postponed to the next release of Qhull (2026.1).  
+
+Reviewed and wrote comments for open issues and pull requests up to #166.
+
+C. Sheradil [#146](https://github.com/qhull/qhull/issues/146) reported a performance issue for 
+3D Delaunay triangulations and Voronoi Diagrams. If many input sites are coplanar to 
+their convex hull, qhull performs many, expensive facet merges. These sites do not generate separate 
+regions [qdelaunay notes](http://www.qhull.org/html/qdelaun.htm#notes), but they create
+intermediate facets that are merged and discarded.
+
+Documentation changes
+- qhull-news.html#problems: performance issue for coplanar triangulation [C. Sheradil #146]
+  
+Code changes
+- Fix arguments inconsistent with their format strings [E. Sales de Andrade #143]
+- Replace sprintf with snprintf [S. Horvat #161]
+- Add QH_NORETURN macro for qh_errexit, qh_exit, etc. [S. Horvat #167]
+- Remove duplicate declarations in libqhull_r.h and libqhull.h [S. Bruens #154]
+
+Build changes
+- Remove tools from CMake exported targets [S. Bruens #152]
+
 ## Qhull 8.1.alpha4 2024/07/22
-
-Testing is postponed to the next release of Qhull (2024.1 or 2025.1).  
-
-Reviewed and wrote comments for open issues and pull requests from #144.
 
 Build changes to v8.0.2 (Qhull 2020.2.r) should not adversely affect v8.0.2 code.
 - Replaced tag 8.1-alpha4 with 8.1.alpha4 [T. Kloczek #106]
@@ -212,3 +231,4 @@ Comments, errors, suggestions are welcome.
 
                                 --Brad Barber
 
+$Id: //main/2019/qhull/working/Qhull wiki.md#22 $$Date: 2025/08/24 $
