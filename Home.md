@@ -50,6 +50,7 @@ Documentation changes
   
 Code changes
 - Fix arguments inconsistent with their format strings [E. Sales de Andrade #143]
+  Changes to log and error messages. Should not affect results.
 - Replace sprintf with snprintf [S. Horvat #161]
 - Add QH_NORETURN macro for qh_errexit, qh_exit, etc. [S. Horvat #167]
 - Remove duplicate declarations in libqhull_r.h and libqhull.h [S. Bruens #154]
