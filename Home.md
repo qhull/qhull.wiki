@@ -33,11 +33,21 @@ Other source files
 - [userprintf_r.c](https://github.com/qhull/qhull/blob/master/src/libqhull_r/userprintf_r.c) Customize Qhull output.
 - [userprintf_rbox_r.c](https://github.com/qhull/qhull/blob/master/src/libqhull_r/userprintf_rbox_r.c) Customize rbox output. 
 
+## Qhull 8.1.alpha6 2025/09/07
+
+Like other alpha tags, 8.1.alpha6 is not for general distribution. 
+
+No builds of Qhull have been made or attempted since Qhull 2020.2 (8.0.2). 
+No testing has occurred for 8.1.alpha6. These alpha tags are for github 
+developers to record successful pull requests and the review of open issues. 
+
+Code change
+- poly2.c, poly2_r.c: fixed missing 'getid_(previousvertex)' for #143
+
+Text changes
+- removed extra spaces at EOL
+  
 ## Qhull 8.1.alpha5 2025/08/24
-
-Like the other alpha tags, 8.1.alpha5 is not a release for general distribution. 
-
-No builds of Qhull have been made or attempted since Qhull 2020.2 (8.0.2). No testing has occurred for 8.1.alpha5. This alpha tag is for github developers to record successful pull requests and review open issues. 
 
 Reviewed and wrote comments for open issues and pull requests up to #166.
 
@@ -234,4 +244,4 @@ Comments, errors, suggestions are welcome.
 
                                 --Brad Barber
 
-$Id: //main/2019/qhull/working/Qhull wiki.md#22 $$Date: 2025/08/24 $
+$Id: //main/2019/qhull/working/Qhull wiki.md#23 $$Date: 2025/09/07 $
