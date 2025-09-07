@@ -35,7 +35,9 @@ Other source files
 
 ## Qhull 8.1.alpha5 2025/08/24
 
-Like the other alpha tags, 8.1.alpha5 is not a release for general distribution. No testing has occurred. No builds of Qhull have been made or attempted since Qhull 2020.2 (8.0.2). This alpha tag is for github developers to record successful pull requests and review open issues.  
+Like the other alpha tags, 8.1.alpha5 is not a release for general distribution. 
+
+No builds of Qhull have been made or attempted since Qhull 2020.2 (8.0.2). No testing has occurred for 8.1.alpha5. This alpha tag is for github developers to record successful pull requests and review open issues. 
 
 Reviewed and wrote comments for open issues and pull requests up to #166.
 
